@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Visage Concept · Barbearia e visagismo masculino em Natal</title>
-<meta name="description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<title>Barbearia e visagismo em Natal · Visage Concept, Lagoa Nova</title>
+<meta name="description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
 <link rel="canonical" href="https://visageconcept.com.br/">
 <meta name="theme-color" content="#13100D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,21 +12,24 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Visage Concept">
-<meta property="og:title" content="Visage Concept · Barbearia e visagismo masculino em Natal">
-<meta property="og:description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<meta property="og:title" content="Visage Concept · Barbearia e visagismo em Natal">
+<meta property="og:description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
 <meta property="og:url" content="https://visageconcept.com.br/">
 <meta property="og:image" content="https://visageconcept.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="O salão da Visage Concept em atendimento, sob as linhas de luz do teto.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Visage Concept · Barbearia e visagismo masculino em Natal">
-<meta name="twitter:description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<meta name="twitter:title" content="Visage Concept · Barbearia e visagismo em Natal">
+<meta name="twitter:description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
 <meta name="twitter:image" content="https://visageconcept.com.br/img/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="preload" href="assets/fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fontes no próprio site (assets/fontes, licença OFL): só os pesos usados, subconjunto latino. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fontes/cormorant-garamond.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400 500;font-display:swap;src:url("assets/fontes/cormorant-garamond-italico.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300 500;font-display:swap;src:url("assets/fontes/jost.woff2") format("woff2")}
 /* Layout: mobile primeiro. Faixas que alternam cinema (noite) e gesso, como a casa: parede de gesso, arcos, couro e linhas de LED.
    Assinaturas: arcos da fachada como moldura, as três linhas de LED na diagonal e as linhas de leitura do rosto.
    Identidade provisória: trocar os tokens quando chegar o manual da marca. */
@@ -55,6 +58,7 @@
 }
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top, 0px))}
 body{margin:0;background:var(--gesso);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.62;font-weight:400;
@@ -155,7 +159,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 
 /* 1 · abertura */
 .hero{position:relative;height:100svh;min-height:600px;color:var(--claro);background:var(--noite);overflow:hidden;display:flex;align-items:flex-end}
-.hero-midia{position:absolute;inset:0;will-change:transform;background:var(--noite) url("img/poster-cel.webp") center/cover no-repeat}
+.hero-midia{position:absolute;inset:0;will-change:transform;background:var(--noite)}
+.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* vídeo em loop, sem som; a película deixa a cena visível e o texto legível */
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;filter:saturate(.9) contrast(.96) brightness(.94)}
 .hero-video.on{opacity:1}
@@ -191,7 +196,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 .js .hero h1 .l > span{transition:transform 1.7s var(--suave),opacity 1.4s ease;transition-delay:calc(.2s + var(--i,0) * .2s)}
 .js:not(.hero-pronto) .hero h1 .l > span{transform:translateY(104%);opacity:0}
 .js .hero .sobre,.js .hero .sub,.js .hero .acoes{transition:opacity 1.4s ease,transform 1.5s var(--suave)}
-.js:not(.hero-pronto) .hero .sobre,.js:not(.hero-pronto) .hero .sub,.js:not(.hero-pronto) .hero .acoes{opacity:0;transform:translateY(14px)}
+/* .001 e não 0: invisível sob a abertura, mas o navegador já conta o texto na primeira pintura (a medida de velocidade fica estável) */
+.js:not(.hero-pronto) .hero .sobre,.js:not(.hero-pronto) .hero .sub,.js:not(.hero-pronto) .hero .acoes{opacity:.001;transform:translateY(14px)}
 .js .hero .sub{transition-delay:.75s}.js .hero .acoes{transition-delay:.95s}
 .js .rolar{transition:opacity 1.4s ease 1.5s}
 .js:not(.hero-pronto) .rolar{opacity:0}
@@ -433,6 +439,12 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 .artigo h3{font-size:clamp(25px,6.2vw,34px);line-height:1.12}
 .artigo p{color:var(--tinta-2);font-size:16px;max-width:52ch}
 .breve{font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-2);border:1px solid var(--fio-forte);padding:6px 9px;justify-self:start;margin-top:4px}
+/* quando o diário tem textos publicados, o cartão inteiro leva ao texto */
+.artigo article{position:relative}
+.artigo h3 a{color:inherit;text-decoration:none;transition:color .3s}
+.artigo h3 a::after{content:"";position:absolute;inset:0}
+.artigo:hover h3 a{color:var(--cobre)}
+.diario-pe{margin-top:34px}
 
 /* 13 · visite */
 .visite{position:relative;overflow:hidden}
@@ -469,6 +481,11 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 .rodape .assin{font:italic 400 24px/1.3 var(--serif);color:var(--claro)}
 .rodape-links{display:flex;flex-wrap:wrap;gap:12px 26px}
 .rodape-links a,.rodape-links button{color:var(--claro);background:none;border:0;padding:0;cursor:pointer;font-size:14.5px;text-decoration:underline;text-underline-offset:4px}
+.rodape-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+/* assinatura de quem fez o site: discreta, a logo branca da FORGET como veio */
+.forget{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--claro-2);text-decoration:none;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.82;transition:opacity .3s}
+.forget:hover,.forget:focus-visible{opacity:1}
+.forget img{display:block;width:100px;height:auto}
 
 /* barra fixa no celular */
 .barra-cel{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gl);
@@ -489,6 +506,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 #priv .priv-in{padding:30px 26px;display:grid;gap:14px;max-height:80vh;overflow:auto}
 #priv h2{font-size:34px}
 #priv p{color:var(--tinta-2);font-size:16px}
+.priv-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:6px}
+button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
 
 /* ───────── telas maiores ───────── */
 @media (min-width:760px){
@@ -500,7 +519,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   .cine-frase{max-width:22ch}
   .carta-pe,.casa-pe,.rosto-txt{justify-items:start}
   .rodape-grade{grid-template-columns:auto 1fr auto;align-items:center;gap:28px 48px}
-  .rodape .legal{grid-column:1/-1}
+  .rodape .rodape-pe{grid-column:1/-1}
   .barra-cel{display:none}
 }
 @media (min-width:1024px){
@@ -514,13 +533,14 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   .bt-menu{display:none}
   .topo .bt-topo{display:inline-flex;justify-self:end;min-height:44px;padding:8px 20px;font-size:11.5px;background:transparent;color:inherit;border-color:currentColor}
   .topo .bt-topo:hover{background:var(--cobre);border-color:var(--cobre);color:var(--claro)}
+  /* com o link do Blog, o menu aperta perto de 1024 px: menos espaço entre os itens */
+  @media (max-width:1199px){.topo nav{gap:22px}}
 
   .hero{align-items:center}
   .hero-txt{text-align:center;padding-bottom:0;padding-top:110px}
   .hero-txt .sub{margin-inline:auto}
   .hero .acoes{justify-content:center}
   .rolar{left:50%;right:auto;transform:translateX(-50%);writing-mode:horizontal-tb}
-  .hero-midia{background-image:url("img/poster-desk.webp")}
   .pelicula{background:
     radial-gradient(44% 38% at 50% 55%,rgba(19,16,13,.5),rgba(19,16,13,0) 100%),
     linear-gradient(180deg,rgba(19,16,13,.55) 0%,rgba(19,16,13,.08) 26%,rgba(19,16,13,.12) 64%,rgba(19,16,13,.78) 100%)}
@@ -606,6 +626,204 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 }
 </style>
 <script>document.documentElement.classList.add("js");setTimeout(function(){var r=document.documentElement,i=document.getElementById("intro");r.classList.add("cena","hero-pronto");if(i)i.remove()},7000)</script>
+<!-- comum:pixel:inicio · ClickMetrics (site st_F2o89erJ8liVoEZb), igual em todas as páginas -->
+<script>
+  window.cm=window.cm||function(){(cm.q=cm.q||[]).push(arguments)};
+  cm('init','st_F2o89erJ8liVoEZb');
+  cm('consent',{analytics:false,marketing:false}); // atualize após o aceite do visitante
+  /* escolha salva no aviso de cookies (assets/site.js): entra antes de a visita ser contada */
+  (function(){try{var c=JSON.parse(localStorage.getItem('visage_consentimento'));if(c&&c.v===1&&Date.now()-Date.parse(c.em)<31536e6)cm('consent',{analytics:!!c.analytics,marketing:!!c.marketing})}catch(e){}})();
+  cm('forms',{auto:true}); // captura e-mail/telefone/nome ao enviar formulários
+  cm('page');
+</script>
+<script async src="https://api.clickmetrics.com.br/t/px.js"></script>
+<!-- comum:pixel:fim -->
+<script src="assets/site.js?v=c8e3a33953" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BarberShop",
+   "@id": "https://visageconcept.com.br/#barbearia",
+   "name": "Visage Concept",
+   "description": "Barbearia e visagismo masculino em Lagoa Nova, Natal/RN: corte, barba e consultoria de imagem pensados para o rosto de cada cliente.",
+   "url": "https://visageconcept.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://visageconcept.com.br/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+   },
+   "image": [
+    "https://visageconcept.com.br/img/og.jpg",
+    "https://visageconcept.com.br/img/k-chegada.webp",
+    "https://visageconcept.com.br/img/s-salao.webp"
+   ],
+   "telephone": "+55 84 99834-4799",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Senador Salgado Filho, 2190, Portugal Center, loja 16, Lagoa Nova",
+    "addressLocality": "Natal",
+    "addressRegion": "RN",
+    "addressCountry": "BR"
+   },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Visage%20Concept%2C%20Av.%20Sen.%20Salgado%20Filho%2C%202190%2C%20Natal",
+   "sameAs": [
+    "https://www.instagram.com/visageconceptt/"
+   ],
+   "priceRange": "R$ 40 a R$ 200+",
+   "currenciesAccepted": "BRL",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "A carta da casa",
+    "itemListElement": [
+     {
+      "@type": "OfferCatalog",
+      "name": "Cabelo",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Corte",
+         "description": "Desenhado a partir da leitura do seu rosto, do tipo de fio e da sua rotina."
+        },
+        "priceSpecification": {
+         "@type": "PriceSpecification",
+         "minPrice": 90,
+         "priceCurrency": "BRL"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Alinhamento de fios",
+         "description": "Fios mais disciplinados e fáceis de finalizar no dia a dia."
+        },
+        "priceSpecification": {
+         "@type": "PriceSpecification",
+         "minPrice": 200,
+         "priceCurrency": "BRL"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Hidratação",
+         "description": "Reposição de água e nutrientes para fios com brilho, maciez e movimento."
+        },
+        "price": 80,
+        "priceCurrency": "BRL"
+       }
+      ]
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Barba e rosto",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Barba",
+         "description": "Contorno, volume e acabamento pensados para as proporções do seu rosto."
+        },
+        "price": 90,
+        "priceCurrency": "BRL"
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Limpeza facial",
+         "description": "Pele limpa e renovada, para o rosto acompanhar o corte."
+        },
+        "price": 70,
+        "priceCurrency": "BRL"
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Sobrancelha na navalha",
+         "description": "Desenho discreto, que limpa o olhar sem perder a naturalidade."
+        },
+        "price": 40,
+        "priceCurrency": "BRL"
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Sobrancelha na cera",
+         "description": "Desenho discreto, que limpa o olhar sem perder a naturalidade."
+        },
+        "price": 60,
+        "priceCurrency": "BRL"
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Depilação",
+         "description": "O cuidado com os detalhes que fazem diferença de perto."
+        },
+        "price": 40,
+        "priceCurrency": "BRL",
+        "description": "R$ 40 cada: sobrancelha, orelha e nariz."
+       }
+      ]
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Mãos e pés",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Manicure: só mãos ou só pés",
+         "description": "Mãos e pés cuidados, com acabamento natural."
+        },
+        "price": 45,
+        "priceCurrency": "BRL"
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "name": "Manicure: mãos e pés",
+         "description": "Mãos e pés cuidados, com acabamento natural."
+        },
+        "price": 70,
+        "priceCurrency": "BRL"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://visageconcept.com.br/#site",
+   "url": "https://visageconcept.com.br/",
+   "name": "Visage Concept",
+   "inLanguage": "pt-BR",
+   "publisher": {
+    "@id": "https://visageconcept.com.br/#barbearia"
+   },
+   "creator": {
+    "@type": "Organization",
+    "name": "FORGET Company",
+    "url": "https://forgetcompany.com/"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -615,12 +833,13 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   <span class="marca"><span class="v">VIS<i>V</i>GE</span><span class="c">CONCEPT</span></span>
 </div>
 
+<!-- comum:topo:inicio · o gerador (ferramentas/gerar.py) copia daqui o topo e o menu das páginas do blog e de serviço -->
 <header class="topo" id="topo">
   <div class="wrap">
     <nav aria-label="Seções">
-      <a href="#a-casa">A casa</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a>
+      <a href="#a-casa">A casa</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="/blog/">Blog</a><a href="#visite">Visite</a>
     </nav>
-    <a class="marca" href="#inicio" aria-label="Visage Concept, voltar ao início"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span></a>
+    <a class="marca" href="#inicio"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span><span class="sr">Visage Concept, voltar ao início</span></a>
     <a class="bt bt-topo" href="#visite" data-zap="geral" data-orig="topo">Marcar horário</a>
     <button class="bt-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="menu-cel"><span>Menu</span><span class="tracos" aria-hidden="true"><i></i><i></i></span></button>
   </div>
@@ -631,13 +850,15 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
     <a href="#a-casa">A casa <small>01</small></a>
     <a href="#equipe">Equipe <small>02</small></a>
     <a href="#avaliacoes">Avaliações <small>03</small></a>
-    <a href="#visite">Visite <small>04</small></a>
+    <a href="/blog/">Blog <small>04</small></a>
+    <a href="#visite">Visite <small>05</small></a>
   </nav>
   <div class="menu-pe">
     <a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="menu">Marcar horário</a>
     <p>Portugal Center, loja 16 · Lagoa Nova, Natal/RN</p>
   </div>
 </div>
+<!-- comum:topo:fim -->
 
 <main>
 
@@ -645,7 +866,12 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   <section class="hero" id="inicio" aria-labelledby="h1">
     <div class="hero-midia" id="hero-midia" aria-hidden="true">
       <!-- Vídeo em loop, sem som: vertical no celular, horizontal (tríptico) no desktop. O script escolhe a versão pela largura da tela. -->
-      <video class="hero-video" id="hero-video" muted loop playsinline preload="auto"
+      <!-- A capa aparece primeiro (é ela que conta para a velocidade). O vídeo só baixa depois que a página carrega. -->
+      <picture>
+        <source media="(min-width:1024px)" srcset="img/poster-desk.webp" width="1920" height="1080">
+        <img class="hero-poster" src="img/poster-cel.webp" width="720" height="1280" alt="" fetchpriority="high">
+      </picture>
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none"
         data-cel="video/abertura-cel.mp4" data-desk="video/abertura-desk.mp4"></video>
       <div class="pelicula"></div>
       <div class="grao"></div>
@@ -673,33 +899,33 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
     <div class="exp-pin" id="exp-pin">
       <div class="exp-corpo">
         <div class="exp-midia" aria-hidden="true">
-          <img class="on" data-i="0" src="img/x-intencao.webp" alt="" loading="lazy">
-          <img data-i="1" src="img/x-leitura.webp" alt="" loading="lazy">
-          <img data-i="2" src="img/x-desenho.webp" alt="" loading="lazy">
-          <img data-i="3" src="img/x-ritual.webp" alt="" loading="lazy">
-          <img data-i="4" src="img/x-cuidado.webp" alt="" loading="lazy">
+          <img class="on" data-i="0" src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy">
+          <img data-i="1" src="img/x-leitura.webp" srcset="img/x-leitura-600.webp 600w, img/x-leitura.webp 900w" sizes="512px" width="900" height="1125" alt="" loading="lazy">
+          <img data-i="2" src="img/x-desenho.webp" srcset="img/x-desenho-600.webp 600w, img/x-desenho.webp 900w" sizes="512px" width="900" height="1125" alt="" loading="lazy">
+          <img data-i="3" src="img/x-ritual.webp" srcset="img/x-ritual-600.webp 600w, img/x-ritual.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy">
+          <img data-i="4" src="img/x-cuidado.webp" srcset="img/x-cuidado-600.webp 600w, img/x-cuidado.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy">
           <span class="exp-cont"><span id="exp-atual">01</span> / 05</span>
         </div>
         <div class="exp-lado">
           <ol class="trilho" id="trilho">
             <li class="passo ativo" data-i="0">
-              <figure class="passo-foto"><img src="img/x-intencao.webp" width="900" height="1350" alt="O visagista conversa com o cliente antes de começar." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="272px" width="900" height="1350" alt="O visagista conversa com o cliente antes de começar." loading="lazy"></figure>
               <div><span class="passo-n">01</span><h3>Acolhida</h3><p>Você chega, toma um café e conversa sem pressa com quem vai te atender: o seu momento, a sua rotina e onde você quer chegar.</p></div>
             </li>
             <li class="passo" data-i="1">
-              <figure class="passo-foto"><img src="img/x-leitura.webp" width="900" height="1125" alt="O visagista umedece o cabelo do cliente e observa como os fios caem." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-leitura.webp" srcset="img/x-leitura-600.webp 600w, img/x-leitura.webp 900w" sizes="272px" width="900" height="1125" alt="O visagista umedece o cabelo do cliente e observa como os fios caem." loading="lazy"></figure>
               <div><span class="passo-n">02</span><h3>Olhar</h3><p>Com calma, o visagista observa o seu rosto, os fios e a barba. Você entende cada escolha antes de começar.</p></div>
             </li>
             <li class="passo" data-i="2">
-              <figure class="passo-foto"><img src="img/x-desenho.webp" width="900" height="1125" alt="Com a tesoura, o profissional desenha o corte de um cliente." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-desenho.webp" srcset="img/x-desenho-600.webp 600w, img/x-desenho.webp 900w" sizes="272px" width="900" height="1125" alt="Com a tesoura, o profissional desenha o corte de um cliente." loading="lazy"></figure>
               <div><span class="passo-n">03</span><h3>Cuidado</h3><p>Corte e barba feitos com técnica e atenção aos detalhes, sem pressa, no tempo que o seu visual pede.</p></div>
             </li>
             <li class="passo" data-i="3">
-              <figure class="passo-foto"><img src="img/x-ritual.webp" width="900" height="1350" alt="Cliente relaxa no lavatório enquanto o profissional lava o cabelo." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-ritual.webp" srcset="img/x-ritual-600.webp 600w, img/x-ritual.webp 900w" sizes="272px" width="900" height="1350" alt="Cliente relaxa no lavatório enquanto o profissional lava o cabelo." loading="lazy"></figure>
               <div><span class="passo-n">04</span><h3>Pausa</h3><p>Lavagem com vapor de ozônio e massagem capilar. Um momento para fechar os olhos e descansar de verdade.</p></div>
             </li>
             <li class="passo" data-i="4">
-              <figure class="passo-foto"><img src="img/x-cuidado.webp" width="900" height="1350" alt="Gabriel Macedo sorri enquanto ajusta o cabelo de um cliente na cadeira." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-cuidado.webp" srcset="img/x-cuidado-600.webp 600w, img/x-cuidado.webp 900w" sizes="272px" width="900" height="1350" alt="Gabriel Macedo sorri enquanto ajusta o cabelo de um cliente na cadeira." loading="lazy"></figure>
               <div><span class="passo-n">05</span><h3>Renovação</h3><p>Você sai renovado e pronto para a correria, sabendo como cuidar do visual em casa.</p></div>
             </li>
           </ol>
@@ -754,8 +980,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
         </div>
       </div>
       <div class="comparar" id="comparar">
-        <img class="ad-antes" id="ad-antes" src="img/ad-imagem-antes.webp" width="720" height="900" alt="Antes: cliente de cabelo cheio, com a franja caída sobre a testa.">
-        <img class="ad-depois" id="ad-depois" src="img/ad-imagem-depois.webp" width="720" height="900" alt="Depois: o mesmo cliente com o corte finalizado, o cabelo penteado para o lado e a barba alinhada.">
+        <img class="ad-antes" id="ad-antes" src="img/ad-imagem-antes.webp" width="720" height="900" loading="lazy" alt="Antes: cliente de cabelo cheio, com a franja caída sobre a testa.">
+        <img class="ad-depois" id="ad-depois" src="img/ad-imagem-depois.webp" width="720" height="900" loading="lazy" alt="Depois: o mesmo cliente com o corte finalizado, o cabelo penteado para o lado e a barba alinhada.">
         <span class="rot-ad a" aria-hidden="true">Antes</span><span class="rot-ad d" aria-hidden="true">Depois</span>
         <span class="alca" aria-hidden="true"></span>
         <input type="range" id="ad-range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
@@ -780,7 +1006,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
       </div>
       <div class="cardapio" id="cardapio">
         <div class="grupo">
-          <figure class="grupo-foto"><img src="img/c-cabelo.webp" alt="Detalhe da tesoura cortando uma mecha entre os dedos." loading="lazy"></figure>
+          <figure class="grupo-foto"><img src="img/c-cabelo.webp" srcset="img/c-cabelo-600.webp 600w, img/c-cabelo.webp 900w" sizes="(min-width:1024px) 560px, 90vw" width="900" height="1350" alt="Detalhe da tesoura cortando uma mecha entre os dedos." loading="lazy"></figure>
           <h3 class="grupo-t">Cabelo</h3>
           <ul class="itens">
             <li class="item" data-img="img/h-corte.webp"><div class="linha"><span class="nome">Corte</span><span class="pont"></span><span class="preco"><small>a partir de</small>R$ 90</span></div>
@@ -792,7 +1018,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
           </ul>
         </div>
         <div class="grupo g-barba">
-          <figure class="grupo-foto"><img src="img/h-barba.webp" alt="Profissional apara a barba de um cliente com a máquina." loading="lazy" style="object-position:50% 40%"></figure>
+          <figure class="grupo-foto"><img src="img/h-barba.webp" srcset="img/h-barba-600.webp 600w, img/h-barba.webp 1000w" sizes="(min-width:1024px) 560px, 90vw" width="1000" height="1500" alt="Profissional apara a barba de um cliente com a máquina." loading="lazy" style="object-position:50% 40%"></figure>
           <h3 class="grupo-t">Barba e rosto</h3>
           <ul class="itens">
             <li class="item" data-img="img/h-barba.webp"><div class="linha"><span class="nome">Barba</span><span class="pont"></span><span class="preco">R$ 90</span></div>
@@ -838,14 +1064,14 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
       <div class="casa-sticky">
         <div class="perfura" aria-hidden="true"></div>
         <ol class="fita" id="fita">
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-chegada.webp" alt="Fachada da Visage Concept: o letreiro em relevo e as linhas de luz atrás do vidro." loading="lazy"></div><figcaption><span class="q-n">01</span><span class="q-t">A chegada</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-contato.webp" alt="Na entrada da Visage, um cliente conversa com a equipe antes do atendimento." loading="lazy"></div><figcaption><span class="q-n">02</span><span class="q-t">O primeiro contato</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-cafe.webp" alt="Xícara de café com um biscoito no pires e um copo d’água sobre a mesa." loading="lazy"></div><figcaption><span class="q-n">03</span><span class="q-t">O café</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-atendimento.webp" alt="Profissional de camisa branca sorri enquanto corta o cabelo comprido de um cliente." loading="lazy"></div><figcaption><span class="q-n">04</span><span class="q-t">O atendimento</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-lavatorio.webp" alt="Cliente de olhos fechados no lavatório enquanto o profissional lava o cabelo." loading="lazy"></div><figcaption><span class="q-n">05</span><span class="q-t">O lavatório</span><span class="q-l">Pausa, presença e bem-estar.</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-tecnica.webp" alt="Detalhe da tesoura cortando a mecha presa entre os dedos." loading="lazy"></div><figcaption><span class="q-n">06</span><span class="q-t">A técnica</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-acabamento.webp" alt="Profissional faz o acabamento da barba de um cliente reclinado na cadeira." loading="lazy"></div><figcaption><span class="q-n">07</span><span class="q-t">O acabamento</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-espelho.webp" alt="Cliente se olha no espelho enquanto o profissional ajusta o penteado." loading="lazy"></div><figcaption><span class="q-n">08</span><span class="q-t">O espelho</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-chegada.webp" srcset="img/k-chegada-560.webp 560w, img/k-chegada.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Fachada da Visage Concept: o letreiro em relevo e as linhas de luz atrás do vidro." loading="lazy"></div><figcaption><span class="q-n">01</span><span class="q-t">A chegada</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-contato.webp" srcset="img/k-contato-560.webp 560w, img/k-contato.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Na entrada da Visage, um cliente conversa com a equipe antes do atendimento." loading="lazy"></div><figcaption><span class="q-n">02</span><span class="q-t">O primeiro contato</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-cafe.webp" srcset="img/k-cafe-560.webp 560w, img/k-cafe.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Xícara de café com um biscoito no pires e um copo d’água sobre a mesa." loading="lazy"></div><figcaption><span class="q-n">03</span><span class="q-t">O café</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-atendimento.webp" srcset="img/k-atendimento-560.webp 560w, img/k-atendimento.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Profissional de camisa branca sorri enquanto corta o cabelo comprido de um cliente." loading="lazy"></div><figcaption><span class="q-n">04</span><span class="q-t">O atendimento</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-lavatorio.webp" srcset="img/k-lavatorio-560.webp 560w, img/k-lavatorio.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Cliente de olhos fechados no lavatório enquanto o profissional lava o cabelo." loading="lazy"></div><figcaption><span class="q-n">05</span><span class="q-t">O lavatório</span><span class="q-l">Pausa, presença e bem-estar.</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-tecnica.webp" srcset="img/k-tecnica-560.webp 560w, img/k-tecnica.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Detalhe da tesoura cortando a mecha presa entre os dedos." loading="lazy"></div><figcaption><span class="q-n">06</span><span class="q-t">A técnica</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-acabamento.webp" srcset="img/k-acabamento-560.webp 560w, img/k-acabamento.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Profissional faz o acabamento da barba de um cliente reclinado na cadeira." loading="lazy"></div><figcaption><span class="q-n">07</span><span class="q-t">O acabamento</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-espelho.webp" srcset="img/k-espelho-560.webp 560w, img/k-espelho.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Cliente se olha no espelho enquanto o profissional ajusta o penteado." loading="lazy"></div><figcaption><span class="q-n">08</span><span class="q-t">O espelho</span></figcaption></figure></li>
         </ol>
         <div class="perfura" aria-hidden="true"></div>
       </div>
@@ -860,7 +1086,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   <section class="rosto sec" aria-labelledby="h-rosto">
     <div class="wrap rosto-grade">
       <figure class="rosto-foto" id="rosto-foto">
-        <img src="img/r-retrato.webp" width="900" height="1180" alt="Retrato frontal de um homem de óculos e barba, com os três terços do rosto marcados sobre a foto." loading="lazy">
+        <img src="img/r-retrato.webp" srcset="img/r-retrato-600.webp 600w, img/r-retrato.webp 900w" sizes="(min-width:1024px) 500px, 92vw" width="900" height="1180" alt="Retrato frontal de um homem de óculos e barba, com os três terços do rosto marcados sobre a foto." loading="lazy">
         <svg viewBox="0 0 900 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <line class="ln eixo" x1="464" y1="91" x2="464" y2="730"/>
           <line class="ln" x1="307" y1="322" x2="633" y2="322" pathLength="1"/>
@@ -905,7 +1131,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
         <p>Na Visage Concept, cada detalhe carrega um propósito: entregar excelência, construir experiências e valorizar aquilo que torna cada homem único.</p>
         <p class="local">Portugal Center · Lagoa Nova · Natal/RN</p>
       </div>
-      <figure class="hist-foto" data-rev-img><img src="img/s-salao.webp" width="1800" height="1200" alt="Interior da Visage: cadeiras de couro, espelhos iluminados, parede de tijolos e profissionais atendendo clientes." loading="lazy"></figure>
+      <figure class="hist-foto" data-rev-img><img src="img/s-salao.webp" srcset="img/s-salao-900.webp 900w, img/s-salao.webp 1800w" sizes="(min-width:1024px) 54vw, 92vw" width="1800" height="1200" alt="Interior da Visage: cadeiras de couro, espelhos iluminados, parede de tijolos e profissionais atendendo clientes." loading="lazy"></figure>
     </div>
     <div class="wrap"><p class="citacao" data-rev><span>Imagem é expressão, identidade e <em>confiança</em>.</span></p></div>
   </section>
@@ -919,7 +1145,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
     </div>
     <ul class="time">
       <li class="membro">
-        <figure class="membro-foto"><img src="img/e-gabriel.webp" width="800" height="1000" alt="Retrato de Gabriel Macedo, de camisa branca e óculos, sentado numa cadeira de couro do salão." loading="lazy"></figure>
+        <figure class="membro-foto"><img src="img/e-gabriel.webp" srcset="img/e-gabriel-640.webp 640w, img/e-gabriel.webp 800w" sizes="(min-width:1024px) 300px, 80vw" width="800" height="1000" alt="Retrato de Gabriel Macedo, de camisa branca e óculos, sentado numa cadeira de couro do salão." loading="lazy"></figure>
         <p class="cargo">CEO e idealizador</p>
         <h3>Gabriel Macedo</h3>
         <p class="bio">Com mais de seis anos de trajetória na consultoria de imagem masculina, idealizou a Visage para transformar o cuidado masculino em uma experiência personalizada, pautada pela excelência e pela atenção aos detalhes.</p>
@@ -927,21 +1153,21 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
         <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Gabriel" data-orig="equipe-gabriel">Marcar com o Gabriel</a>
       </li>
       <li class="membro">
-        <figure class="membro-foto"><img src="img/e-jarlan.webp" width="800" height="1000" alt="Retrato de Jarlan Teodomiro, de bigode e camisa branca, sobre fundo escuro." loading="lazy"></figure>
+        <figure class="membro-foto"><img src="img/e-jarlan.webp" srcset="img/e-jarlan-640.webp 640w, img/e-jarlan.webp 800w" sizes="(min-width:1024px) 300px, 80vw" width="800" height="1000" alt="Retrato de Jarlan Teodomiro, de bigode e camisa branca, sobre fundo escuro." loading="lazy"></figure>
         <p class="cargo">Barbeiro visagista</p>
         <h3>Jarlan Teodomiro</h3>
         <p class="bio">Na profissão desde os 14 anos, valoriza um atendimento acolhedor, pautado no carisma e na escuta. Especialidades: visagismo, cortes na tesoura, escovas e penteados.</p>
         <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Jarlan" data-orig="equipe-jarlan">Marcar com o Jarlan</a>
       </li>
       <li class="membro">
-        <figure class="membro-foto"><img src="img/e-lucas.webp" width="800" height="1000" alt="Retrato de Lucas Lourenço, de óculos redondos, no salão." loading="lazy"></figure>
+        <figure class="membro-foto"><img src="img/e-lucas.webp" srcset="img/e-lucas-640.webp 640w, img/e-lucas.webp 800w" sizes="(min-width:1024px) 300px, 80vw" width="800" height="1000" alt="Retrato de Lucas Lourenço, de óculos redondos, no salão." loading="lazy"></figure>
         <p class="cargo">Consultor de imagem</p>
         <h3>Lucas Lourenço</h3>
         <p class="bio">Há mais de dez anos na barbearia, une técnica em corte, barba e acabamento a um olhar aprofundado de visagismo. Já liderou equipes e conduz cada atendimento para que o cliente reconheça e expresse a sua melhor versão.</p>
         <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Lucas" data-orig="equipe-lucas">Marcar com o Lucas</a>
       </li>
       <li class="membro">
-        <figure class="membro-foto"><img src="img/e-roberto.webp" width="800" height="1000" alt="Retrato de Roberto Salles, de óculos, barba e jaqueta marrom." loading="lazy"></figure>
+        <figure class="membro-foto"><img src="img/e-roberto.webp" srcset="img/e-roberto-640.webp 640w, img/e-roberto.webp 800w" sizes="(min-width:1024px) 300px, 80vw" width="800" height="1000" alt="Retrato de Roberto Salles, de óculos, barba e jaqueta marrom." loading="lazy"></figure>
         <p class="cargo">Consultor de imagem</p>
         <h3>Roberto Salles</h3>
         <p class="bio">Vê cabelo, barba e traços do rosto como uma composição que comunica antes das palavras. Com vivência em gestão de equipes, faz da escuta o centro do atendimento: entende o que o cliente quer mudar, como se sente e o que deseja transmitir.</p>
@@ -986,6 +1212,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
         <h2 id="h-diario" data-rev>Visagismo, sem <em>mistério</em>.</h2>
         <p class="lede" data-rev="2">Leituras curtas para você entender a sua imagem antes de sentar na cadeira.</p>
       </div>
+      <!-- diario:inicio · região reescrita pelo ferramentas/gerar.py: sem textos publicados, fica a lista "Em breve" -->
       <ul class="artigos">
         <li class="artigo"><article><span class="cat">Fundamentos</span><h3>O que é visagismo, e o que ele muda no seu corte</h3><p>Como o formato do rosto, os traços e a personalidade entram na escolha do corte e da barba.</p><span class="breve">Em breve</span></article></li>
         <li class="artigo"><article><span class="cat">História</span><h3>De onde surgiu o visagismo</h3><p>A origem do termo e o caminho que ele fez até chegar à cadeira do barbeiro.</p><span class="breve">Em breve</span></article></li>
@@ -995,6 +1222,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
         <li class="artigo"><article><span class="cat">Estilo</span><h3>Old money ou low fade: qual combina com você?</h3><p>Duas estéticas, dois recados diferentes. Veja qual conversa com o seu rosto e a sua rotina.</p><span class="breve">Em breve</span></article></li>
         <li class="artigo"><article><span class="cat">Método</span><h3>Guia de corte por arquétipo de rosto</h3><p>Lei de compensação, personalidade e posicionamento na prática.</p><span class="breve">Em breve</span></article></li>
       </ul>
+      <!-- diario:fim -->
     </div>
   </section>
 
@@ -1037,30 +1265,42 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   </section>
 </main>
 
+<!-- comum:rodape:inicio -->
 <footer class="rodape">
   <div class="wrap rodape-grade">
-    <a class="marca" href="#inicio" aria-label="Visage Concept, voltar ao início"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span></a>
+    <a class="marca" href="#inicio"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span><span class="sr">Visage Concept, voltar ao início</span></a>
     <p class="assin">Imagem masculina em um novo conceito.</p>
     <div class="rodape-links">
       <a href="https://www.instagram.com/visageconceptt/" target="_blank" rel="noopener">@visageconceptt</a>
       <button type="button" id="bt-priv">Privacidade</button>
+      <button type="button" data-cookies>Preferências de cookies</button>
     </div>
-    <p class="legal">© 2026 Visage Concept</p>
+    <div class="rodape-pe">
+      <p class="legal">© 2026 Visage Concept</p>
+      <a class="forget" href="https://forgetcompany.com/?utm_source=visageconcept.com.br&amp;utm_medium=referral&amp;utm_campaign=assinatura-site" target="_blank" rel="noopener">Site por <img src="/img/forget-logo-branco.webp" width="100" height="21" alt="FORGET Company" loading="lazy" decoding="async"></a>
+    </div>
   </div>
 </footer>
 
 <div class="barra-cel" id="barra-cel"><a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="barra-celular">Entrar em contato</a></div>
+<!-- comum:rodape:fim -->
 
+<!-- comum:priv:inicio -->
 <dialog id="priv" aria-labelledby="h-priv">
   <div class="priv-in">
     <p class="sobre">Privacidade</p>
     <h2 id="h-priv">Como cuidamos dos seus dados</h2>
     <p>Este site não pede cadastro. Quando você toca em um botão de contato, o WhatsApp abre com uma mensagem pronta para a recepção. Nada é enviado sem você confirmar.</p>
-    <p>Usamos ferramentas de medição para entender quais páginas e botões são mais usados. Elas não identificam você pelo nome.</p>
+    <p>Com a sua permissão, medimos as visitas com o ClickMetrics: as páginas vistas, os botões tocados, de onde veio a visita (uma busca ou um anúncio, por exemplo) e um código aleatório guardado no seu navegador para reconhecer quando você volta. Essa medição não identifica você pelo nome. Com a opção de marketing, a visita também pode ser ligada ao anúncio que trouxe você até aqui.</p>
+    <p>Nada é medido antes da sua escolha no aviso de cookies. Você pode aceitar, recusar ou escolher só a medição de visitas, e mudar de ideia quando quiser. Se recusar, os códigos da medição são apagados do seu navegador.</p>
     <p>Dúvidas sobre os seus dados podem ser enviadas pelo WhatsApp da recepção.</p>
-    <button class="bt bt-escuro" type="button" id="fecha-priv">Fechar</button>
+    <div class="priv-acoes">
+      <button class="bt bt-escuro" type="button" id="fecha-priv">Fechar</button>
+      <button class="bt-link" type="button" data-cookies>Preferências de cookies</button>
+    </div>
   </div>
 </dialog>
+<!-- comum:priv:fim -->
 
 </div>
 
@@ -1072,23 +1312,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   const $ = (s, el = d) => el.querySelector(s), $$ = (s, el = d) => [...el.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* Mensuração: o dev liga o GTM/pixel; aqui só empurramos o evento, sem dado pessoal. */
-  window.dataLayer = window.dataLayer || [];
-  const track = (event, params = {}) => { try { window.dataLayer.push({ event, ...params }); } catch {} };
-
-  /* WhatsApp da recepção com mensagem pronta e a marca do botão no fim */
-  const ZAP = "5584998344799";
-  const MSG = {
-    geral: (o) => `Olá! Vim pelo site e quero marcar um horário. [site · ${o}]`,
-    pessoa: (o, n) => `Olá! Vim pelo site e quero marcar um horário com o ${n}. [site · ${o}]`,
-  };
-  $$("[data-zap]").forEach((a) => {
-    const o = a.dataset.orig || "site";
-    const msg = a.dataset.zap === "pessoa" ? MSG.pessoa(o, a.dataset.nome) : MSG.geral(o);
-    a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(msg);
-    a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", () => track("contato_whatsapp", { origem: o }));
-  });
+  /* WhatsApp (constante ZAP), aviso de cookies, menu do celular e privacidade ficam em assets/site.js, comum a todas as páginas. */
 
   /* Abertura de cinema: a marca entra (CSS) e respira; depois as cortinas se abrem, a cena surge e o texto entra.
      Tocar na abertura antecipa tudo. Com "reduzir movimento", a página já abre pronta. */
@@ -1115,23 +1339,17 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
     }, { once: true });
   }
 
-  /* Menu do celular */
-  const btMenu = $("#bt-menu"), menu = $("#menu-cel");
-  const fechaMenu = () => { root.classList.remove("menu-aberto"); btMenu.setAttribute("aria-expanded", "false"); };
-  btMenu.addEventListener("click", () => {
-    const ab = root.classList.toggle("menu-aberto");
-    btMenu.setAttribute("aria-expanded", String(ab));
-  });
-  $$("a", menu).forEach((a) => a.addEventListener("click", fechaMenu));
-  d.addEventListener("keydown", (e) => { if (e.key === "Escape") fechaMenu(); });
-
-  /* Vídeo da abertura: vertical no celular, horizontal no desktop. Até tocar, aparece o primeiro quadro (fundo da seção). */
+  /* Vídeo da abertura: vertical no celular, horizontal no desktop. Até tocar, aparece a capa (imagem).
+     O vídeo só começa a baixar depois que a página termina de carregar, para não atrasar a capa nem o texto.
+     Com "reduzir movimento" ou economia de dados ligada, fica só a capa. */
   const vid = $("#hero-video");
-  if (vid) {
+  const rede = navigator.connection || {};
+  const poupa = reduz || rede.saveData === true || /(^|-)2g$/.test(rede.effectiveType || "") || matchMedia("(prefers-reduced-data: reduce)").matches;
+  if (vid && !poupa) {
     const mqDesk = matchMedia("(min-width:1024px)");
     let fonteVideo = "", viaBlob = false;
     /* o vídeo começa quando as cortinas se abrem, para a cena surgir do início */
-    const tocaVideo = () => { if (reduz || !cenaLiberada) return; const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+    const tocaVideo = () => { if (reduz || !cenaLiberada || !vid.getAttribute("src")) return; const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
     liberaCena = tocaVideo;
     /* alguns servidores não entregam o vídeo em partes; nesse caso ele é baixado inteiro e tocado da memória */
     const tentaBlob = async () => {
@@ -1148,8 +1366,12 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
     vid.muted = true;
     vid.addEventListener("playing", () => vid.classList.add("on"));
     vid.addEventListener("error", tentaBlob);
-    if (mqDesk.addEventListener) mqDesk.addEventListener("change", poeVideo); else mqDesk.addListener(poeVideo);
-    poeVideo();
+    const comeca = () => {
+      vid.preload = "auto";
+      if (mqDesk.addEventListener) mqDesk.addEventListener("change", poeVideo); else mqDesk.addListener(poeVideo);
+      poeVideo();
+    };
+    if (d.readyState === "complete") comeca(); else addEventListener("load", comeca, { once: true });
     /* pausa quando a abertura sai da tela */
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tocaVideo(); else vid.pause(); }), { threshold: .02 }).observe($("#inicio"));
   }
@@ -1274,6 +1496,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
       const f = d.createElement("iframe");
       f.title = "Mapa: Visage Concept, Portugal Center, Lagoa Nova, Natal";
       f.referrerPolicy = "no-referrer-when-downgrade";
+      f.loading = "lazy";
       f.addEventListener("load", () => setTimeout(() => { if (!bloq && f.isConnected) mapa.classList.add("ok"); }, 500));
       f.src = mapa.dataset.src;
       mapa.append(f);
@@ -1294,7 +1517,7 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   const cine = $("#cine"), cineImg = $("#cine-img"), visite = $("#visite");
   const pin = $("#casa-pin"), fita = $("#fita");
   const escuros = $$(".hero, .escuro, .cine");
-  let vh = innerHeight, sobra = 0, pinado = false, pede = false;
+  let vh = 0, sobra = 0, pinado = false, pede = false;
   function mede() {
     vh = innerHeight;
     pinado = innerWidth >= 1024 && !reduz;
@@ -1338,13 +1561,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
   addEventListener("scroll", () => { if (!pede) { pede = true; requestAnimationFrame(quadro); } }, { passive: true });
   addEventListener("resize", () => requestAnimationFrame(mede));
   addEventListener("load", mede);
-  mede();
-
-  /* Privacidade */
-  const priv = $("#priv");
-  $("#bt-priv").addEventListener("click", () => priv.showModal());
-  $("#fecha-priv").addEventListener("click", () => priv.close());
-  priv.addEventListener("click", (e) => { if (e.target === priv) priv.close(); });
+  /* a primeira medida entra no quadro de pintura, e não no meio da leitura do HTML (o que forçava um layout a mais) */
+  requestAnimationFrame(mede);
 })();
 </script>
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Diário Visage</title>
+    <link>https://visageconcept.com.br/blog/</link>
+    <atom:link href="https://visageconcept.com.br/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Leituras curtas da Visage Concept sobre visagismo, corte e barba.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 -0300</lastBuildDate>
+  </channel>
+</rss>
