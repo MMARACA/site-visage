@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Visage Concept · Barbearia e visagismo masculino em Natal</title>
+<meta name="description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<link rel="canonical" href="https://visageconcept.com.br/">
+<meta name="theme-color" content="#13100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Visage Concept">
+<meta property="og:title" content="Visage Concept · Barbearia e visagismo masculino em Natal">
+<meta property="og:description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<meta property="og:url" content="https://visageconcept.com.br/">
+<meta property="og:image" content="https://visageconcept.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O salão da Visage Concept em atendimento, sob as linhas de luz do teto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Visage Concept · Barbearia e visagismo masculino em Natal">
+<meta name="twitter:description" content="Barbearia e visagismo masculino em Lagoa Nova, Natal. Sua imagem fala antes de você. Decida o que ela diz e marque o seu horário pelo WhatsApp.">
+<meta name="twitter:image" content="https://visageconcept.com.br/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: mobile primeiro. Faixas que alternam cinema (noite) e gesso, como a casa: parede de gesso, arcos, couro e linhas de LED.
+   Assinaturas: arcos da fachada como moldura, as três linhas de LED na diagonal e as linhas de leitura do rosto.
+   Identidade provisória: trocar os tokens quando chegar o manual da marca. */
+:root{
+  color-scheme:light;
+  --noite:#13100D;        /* cinema, faixas escuras */
+  --noite-2:#1D1814;
+  --gesso:#F4F2EE;        /* fundo claro: parede de gesso */
+  --linho:#EBE6DE;        /* faixa clara alternada */
+  --papel:#FBFAF6;        /* carta de serviços */
+  --tinta:#1E1814;        /* texto sobre claro */
+  --tinta-2:#5F5148;      /* texto secundário sobre claro */
+  --cobre:#8F522D;        /* acento sobre claro: cor do monograma */
+  --cobre-luz:#D6A57C;    /* acento sobre escuro */
+  --claro:#F3EEE7;        /* texto sobre escuro */
+  --claro-2:rgba(243,238,231,.68);
+  --fio:rgba(30,24,20,.13);
+  --fio-forte:rgba(30,24,20,.3);
+  --fio-claro:rgba(243,238,231,.16);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --sans:"Jost","Futura","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --gl:max(20px, env(safe-area-inset-left, 0px));
+  --gr:max(20px, env(safe-area-inset-right, 0px));
+  --curva:cubic-bezier(.2,.7,.1,1);
+  --suave:cubic-bezier(.22,.61,.36,1);
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top, 0px))}
+body{margin:0;background:var(--gesso);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:70;background:var(--noite);transition:background .4s}
+.solido body::before{background:var(--gesso)}
+.solido.topo-escuro body::before{background:var(--noite)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cobre-luz);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,9.6vw,78px);line-height:1}
+h2 em,h3 em{font-style:italic;color:var(--cobre)}
+.wrap{max-width:1320px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.sobre{font:500 11.5px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--cobre)}
+.lede{font:300 clamp(17px,4.4vw,21px)/1.5 var(--sans);color:var(--tinta-2);max-width:46ch}
+.escuro{background:var(--noite);color:var(--claro)}
+.escuro .sobre{color:var(--cobre-luz)}
+.escuro h2 em,.escuro h3 em{color:var(--cobre-luz)}
+.escuro .lede{color:var(--claro-2)}
+.cab{display:grid;gap:18px;justify-items:start}
+.cab h2{max-width:920px}
+.sec{padding-block:clamp(84px,14vw,160px)}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 28px;border-radius:0;text-align:center;
+  font:500 12.5px/1.35 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid;
+  transition:background .3s,color .3s,border-color .3s}
+.bt-claro{background:var(--claro);color:var(--noite);border-color:var(--claro)}
+.bt-claro:hover{background:var(--cobre-luz);border-color:var(--cobre-luz)}
+.bt-escuro{background:var(--noite);color:var(--claro);border-color:var(--noite)}
+.bt-escuro:hover{background:var(--cobre);border-color:var(--cobre)}
+.bt-linha{background:transparent;color:inherit;border-color:currentColor}
+.bt-linha:hover{background:var(--noite);color:var(--claro);border-color:var(--noite)}
+.escuro .bt-linha:hover{background:var(--claro);color:var(--noite);border-color:var(--claro)}
+.bt-link{display:inline-flex;align-items:center;gap:10px;font:500 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  padding-bottom:5px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .3s,color .3s}
+.bt-link:hover{background-size:40% 1px}
+
+/* marca em texto, como a placa da fachada (provisória) */
+.marca{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:inherit}
+.marca .v{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.17em;margin-right:-.17em}
+.marca .v i{display:inline-block;font-style:normal;letter-spacing:0;margin-right:.17em;transform:rotate(180deg) translateY(-.02em)}
+.marca .c{font:500 7.5px/1 var(--sans);letter-spacing:.66em;margin:6px -.66em 0 0}
+
+/* abertura de cinema: a marca entra em foco devagar, respira, e as cortinas se abrem sem pressa sobre a cena */
+.intro{display:none}
+.js .intro{display:block;position:fixed;inset:0;z-index:90;cursor:pointer}
+.intro b{position:absolute;left:0;right:0;height:50.2%;background:var(--noite);transition:transform 2s cubic-bezier(.65,0,.35,1) .25s}
+.intro b:first-child{top:0}.intro b:nth-child(2){bottom:0}
+.intro.abre b:first-child{transform:translateY(-100%)}
+.intro.abre b:nth-child(2){transform:translateY(100%)}
+.intro .marca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--claro);
+  transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.22,.61,.36,1),filter 1.1s ease}
+.intro.abre .marca{opacity:0;transform:translate(-50%,-50%) scale(.98);filter:blur(4px)}
+.intro .marca .v{font-size:clamp(34px,9vw,56px)}
+.intro .marca .c{font-size:clamp(9px,2.2vw,12px)}
+.js .intro .marca .v{animation:logoV 1.7s .25s cubic-bezier(.22,.61,.36,1) both}
+.js .intro .marca .v i{animation:logoI 1.7s .25s cubic-bezier(.22,.61,.36,1) both}
+.js .intro .marca .c{animation:logoC 1.5s .75s cubic-bezier(.22,.61,.36,1) both}
+@keyframes logoV{from{opacity:0;letter-spacing:.42em;margin-right:-.42em;filter:blur(10px)}to{opacity:1;letter-spacing:.17em;margin-right:-.17em;filter:blur(0)}}
+@keyframes logoI{from{margin-right:.42em}to{margin-right:.17em}}
+@keyframes logoC{from{opacity:0;letter-spacing:1em;margin-right:-1em}to{opacity:1;letter-spacing:.66em;margin-right:-.66em}}
+/* ao tocar na abertura, ela se abre mais rápido */
+.intro.rapido b{transition-duration:.9s;transition-delay:0s}
+.intro.rapido .marca{transition-duration:.45s}
+
+/* topo */
+.topo{position:fixed;top:env(safe-area-inset-top, 0px);left:0;right:0;z-index:60;color:var(--claro);border-bottom:1px solid transparent;
+  transition:background .45s,color .45s,border-color .45s,opacity 1.4s ease}
+.js:not(.hero-pronto) .topo{opacity:0}
+.topo .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;height:68px;gap:16px}
+.solido .topo{background:rgba(244,242,238,.94);color:var(--tinta);border-bottom-color:var(--fio);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.solido.topo-escuro .topo{background:rgba(19,16,13,.86);color:var(--claro);border-bottom-color:var(--fio-claro)}
+.topo .marca{justify-self:start}
+.topo nav{display:none}
+.topo .bt-topo{display:none}
+.bt-menu{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:10px 0 10px 10px;cursor:pointer;
+  font:500 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.bt-menu .tracos{display:grid;gap:6px;width:22px}
+.bt-menu .tracos i{height:1px;background:currentColor;transition:transform .35s}
+.menu-aberto .bt-menu .tracos i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-aberto .bt-menu .tracos i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-aberto .topo{background:transparent;color:var(--claro);border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+.menu-cel{position:fixed;inset:0;z-index:55;background:var(--noite);color:var(--claro);display:flex;flex-direction:column;justify-content:flex-start;
+  padding:calc(104px + env(safe-area-inset-top, 0px)) var(--gr) calc(36px + env(safe-area-inset-bottom, 0px)) var(--gl);
+  clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.75,0,.2,1);visibility:hidden}
+.menu-aberto .menu-cel{clip-path:inset(0);visibility:visible}
+.menu-aberto body{overflow:hidden}
+.menu-cel nav{display:grid;border-top:1px solid var(--fio-claro)}
+.menu-cel nav a{font:500 14px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:22px 0;border-bottom:1px solid var(--fio-claro)}
+.menu-cel nav a small{font:400 11px/1 var(--sans);letter-spacing:.2em;color:var(--cobre-luz)}
+.menu-cel .menu-pe{margin-top:auto;padding-top:40px;display:grid;gap:18px;color:var(--claro-2);font-size:15px}
+
+/* 1 · abertura */
+.hero{position:relative;height:100svh;min-height:600px;color:var(--claro);background:var(--noite);overflow:hidden;display:flex;align-items:flex-end}
+.hero-midia{position:absolute;inset:0;will-change:transform;background:var(--noite) url("img/poster-cel.webp") center/cover no-repeat}
+/* vídeo em loop, sem som; a película deixa a cena visível e o texto legível */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;filter:saturate(.9) contrast(.96) brightness(.94)}
+.hero-video.on{opacity:1}
+/* a cena surge do escuro e assenta devagar enquanto as cortinas se abrem */
+.hero-midia::after{content:"";position:absolute;inset:0;background:var(--noite);opacity:0;pointer-events:none;transition:opacity 3s var(--suave)}
+.js:not(.cena) .hero-midia::after{opacity:.8}
+.js.cena .hero-midia{animation:assenta 4s var(--suave)}
+@keyframes assenta{from{transform:scale(1.08)}to{transform:scale(1)}}
+.pelicula{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(19,16,13,.5) 0%,rgba(19,16,13,.04) 22%,rgba(19,16,13,.1) 46%,rgba(19,16,13,.84) 100%),
+  radial-gradient(130% 90% at 50% 45%,rgba(19,16,13,0) 45%,rgba(19,16,13,.42) 100%)}
+.grao{position:absolute;inset:-60%;pointer-events:none;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.js .grao{animation:grao .8s steps(4) infinite}
+@keyframes grao{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(0,0)}}
+.leds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.leds i{position:absolute;top:-30%;height:170%;width:1.5px;transform-origin:50% 0;transform:rotate(29deg);opacity:.3;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,243,226,.95) 22%,rgba(255,243,226,.95) 78%,transparent 100%);
+  box-shadow:0 0 12px 1px rgba(255,232,205,.45)}
+.leds i:nth-child(1){right:16%}.leds i:nth-child(2){right:9%}.leds i:nth-child(3){right:2%}
+.js:not(.hero-pronto) .leds i{opacity:0}
+.js.hero-pronto .leds i{animation:led 2.6s cubic-bezier(.45,0,.2,1) both,brilho 8s 3.4s ease-in-out infinite}
+.js.hero-pronto .leds i:nth-child(1){animation-delay:.5s,3.4s}.js.hero-pronto .leds i:nth-child(2){animation-delay:.75s,3.8s}.js.hero-pronto .leds i:nth-child(3){animation-delay:1s,4.2s}
+@keyframes led{from{transform:rotate(29deg) scaleY(0);opacity:0}35%{opacity:.6}to{transform:rotate(29deg) scaleY(1);opacity:.3}}
+@keyframes brilho{0%,100%{opacity:.3}50%{opacity:.48}}
+.hero-txt{position:relative;z-index:2;width:100%;padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
+.hero .sobre{color:#EBC9A6;text-shadow:0 1px 14px rgba(19,16,13,.85),0 0 2px rgba(19,16,13,.45)}
+.hero h1{font-size:clamp(50px,13.4vw,132px);line-height:.93;letter-spacing:-.02em;margin-top:20px;font-weight:500}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .l > span{display:inline-block}
+.hero h1 em{font-style:italic;color:var(--cobre-luz)}
+/* o texto da abertura entra depois da cena, linha a linha */
+.js .hero h1 .l > span{transition:transform 1.7s var(--suave),opacity 1.4s ease;transition-delay:calc(.2s + var(--i,0) * .2s)}
+.js:not(.hero-pronto) .hero h1 .l > span{transform:translateY(104%);opacity:0}
+.js .hero .sobre,.js .hero .sub,.js .hero .acoes{transition:opacity 1.4s ease,transform 1.5s var(--suave)}
+.js:not(.hero-pronto) .hero .sobre,.js:not(.hero-pronto) .hero .sub,.js:not(.hero-pronto) .hero .acoes{opacity:0;transform:translateY(14px)}
+.js .hero .sub{transition-delay:.75s}.js .hero .acoes{transition-delay:.95s}
+.js .rolar{transition:opacity 1.4s ease 1.5s}
+.js:not(.hero-pronto) .rolar{opacity:0}
+.hero .sub{font:300 clamp(18px,4.8vw,24px)/1.4 var(--sans);margin-top:20px;color:rgba(243,238,231,.9);max-width:28ch}
+.hero h1,.hero .sub{text-shadow:0 2px 24px rgba(19,16,13,.42)}
+.hero .acoes{margin-top:30px;display:grid;gap:18px;justify-items:start}
+.hero .acoes .bt{width:100%}
+.rolar{position:absolute;z-index:2;right:var(--gr);bottom:calc(26px + env(safe-area-inset-bottom, 0px));display:grid;justify-items:center;gap:10px;
+  color:var(--claro-2);font:500 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;writing-mode:vertical-rl}
+.rolar i{width:1px;height:46px;background:linear-gradient(var(--claro),transparent);transform-origin:top}
+.js .rolar i{animation:rolar 2.4s ease-in-out infinite}
+@keyframes rolar{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2 · consciência */
+.consc{padding-block:clamp(80px,11vw,116px)}
+.consc .wrap{display:grid;gap:24px}
+.tempo{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;line-height:.8}
+.tempo .num{font:italic 400 clamp(110px,34vw,220px)/.78 var(--serif);letter-spacing:-.04em;color:var(--claro)}
+.tempo .un{font:500 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--cobre-luz)}
+.js .consc .num{filter:blur(14px);opacity:.25;transition:filter 1.4s var(--curva),opacity 1.4s var(--curva),letter-spacing 1.4s var(--curva);letter-spacing:.04em}
+.js .consc.in .num{filter:blur(0);opacity:1;letter-spacing:-.04em}
+.fato{font:400 clamp(24px,6.4vw,38px)/1.22 var(--serif);max-width:24ch}
+/* referência do estudo, no formato de citação */
+.ref{display:grid;gap:8px;max-width:54ch;border-top:1px solid var(--fio-claro);padding-top:16px}
+.ref-t{font:500 10.5px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cobre-luz)}
+.ref-c{font:400 14px/1.6 var(--sans);color:var(--claro-2)}
+.ref-c i{font-style:italic}
+.ref .bt-link{justify-self:start;margin-top:4px;font-size:11px;color:var(--claro)}
+.frase{font:500 clamp(32px,8.4vw,60px)/1.06 var(--serif);letter-spacing:-.015em;max-width:20ch;margin-top:clamp(40px,7vw,72px)}
+.frase .w{transition:opacity .35s ease,color .35s ease}
+.js .frase .w{opacity:.2}
+.js .frase .w.on{opacity:1}
+.frase .w.dest{font-style:italic;color:var(--cobre-luz)}
+.frase-nv{font:300 clamp(17px,4.4vw,21px)/1.5 var(--sans);color:var(--claro-2);max-width:46ch}
+
+/* 3 · visage experience */
+.exp{padding-block:clamp(84px,14vw,150px) clamp(72px,12vw,140px)}
+.exp-cab .lede{max-width:40ch}
+.trilho{list-style:none;margin:44px 0 0;padding:0 var(--gr) 6px var(--gl);display:grid;grid-auto-flow:column;grid-auto-columns:min(84vw,420px);gap:14px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{display:none}
+.passo{scroll-snap-align:start;display:grid;gap:18px;align-content:start;min-width:0}
+/* arco menor: foto e texto do momento cabem juntos na tela */
+.passo-foto{margin:0;height:min(40svh,340px);aspect-ratio:4/5;width:auto;max-width:100%;justify-self:start;overflow:hidden;background:var(--linho);border-radius:999px 999px 0 0}
+.passo-foto img{width:100%;height:100%;object-fit:cover}
+.passo-n{font:italic 400 26px/1 var(--serif);color:var(--cobre)}
+.passo h3{font-size:32px;line-height:1.05;margin-top:4px}
+.passo p{color:var(--tinta-2);margin-top:8px;max-width:40ch;font-size:16px}
+.exp-indice{display:none}
+.prog{margin:26px var(--gr) 0 var(--gl);height:1px;background:var(--fio);position:relative}
+.prog i{position:absolute;left:0;top:-.5px;height:2px;width:20%;background:var(--tinta);transition:width .2s}
+.exp-midia{display:none}
+.exp-cta{margin-top:44px}
+.exp-cta .bt{width:100%}
+
+/* 4 · quebra cinematográfica */
+.cine{position:relative;height:96svh;min-height:560px;overflow:hidden;color:var(--claro);background:var(--noite);display:flex;align-items:flex-end}
+.cine-midia{position:absolute;inset:0}
+.cine-midia img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform;filter:saturate(.78) contrast(.92) brightness(.8)}
+.cine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,16,13,.55),rgba(19,16,13,.05) 35%,rgba(19,16,13,.85))}
+.cine .wrap{position:relative;z-index:2;width:100%;padding-bottom:132px}
+.cine-frase{font:500 clamp(33px,8.6vw,84px)/1.04 var(--serif);letter-spacing:-.018em}
+.cine-frase .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.cine-frase .l > span{display:inline-block;transition:transform 1.2s var(--curva)}
+.js .cine:not(.in) .cine-frase .l > span{transform:translateY(60%)}
+.cine-frase .l:nth-child(2) > span{transition-delay:.12s}.cine-frase .l:nth-child(3) > span{transition-delay:.24s}
+.cine-frase em{font-style:italic;color:var(--cobre-luz)}
+/* movimento só na palavra em destaque: entra em foco e uma luz passa por ela */
+.cine-frase em.pos{display:inline-block;padding:0 .08em 0 .02em;margin:0 -.08em 0 -.02em;
+  background:linear-gradient(100deg,#D6A57C 0%,#D6A57C 40%,#FFF4E6 50%,#D6A57C 60%,#D6A57C 100%) 100% 0/280% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.js .cine.in .cine-frase em.pos{animation:posFoco 1.5s .55s var(--curva) both,posLuz 4.6s 2.2s ease-in-out infinite}
+@keyframes posFoco{from{opacity:.15;filter:blur(10px);transform:scale(1.06)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes posLuz{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+
+/* 5 · antes e depois */
+.antes{background:var(--linho)}
+.antes-grade{display:grid;gap:34px}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.aba{border:1px solid var(--fio-forte);background:transparent;padding:12px 11px;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  transition:background .25s,color .25s,border-color .25s}
+.aba[aria-selected="true"]{background:var(--tinta);color:var(--claro);border-color:var(--tinta)}
+.comparar{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--noite);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--p:50%}
+.comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s}
+.comparar .ad-depois{clip-path:inset(0 0 0 var(--p))}
+.comparar.troca img{opacity:0}
+.comparar .alca{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--claro);box-shadow:0 0 0 .5px rgba(19,16,13,.25),0 0 10px rgba(19,16,13,.3)}
+.comparar .alca::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;border:1px solid var(--claro);
+  transform:translate(-50%,-50%);background:rgba(19,16,13,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.comparar .alca::before{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);color:var(--claro);z-index:1;font:400 20px/1 var(--serif);letter-spacing:.2em;white-space:nowrap}
+.rot-ad{position:absolute;top:16px;z-index:1;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--claro);
+  background:rgba(19,16,13,.42);padding:8px 10px}
+.rot-ad.a{left:16px}.rot-ad.d{right:16px}
+.comparar input{position:absolute;left:0;bottom:0;width:100%;height:44px;opacity:0;margin:0;cursor:ew-resize}
+.antes-txt{display:grid;gap:22px}
+.antes-txt .par{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--fio-forte);padding-top:20px}
+.antes-txt .tag{font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:10px}
+.antes-txt .tag.d{color:var(--cobre)}
+.antes-txt .t{font:400 clamp(21px,5.4vw,28px)/1.22 var(--serif);transition:opacity .4s}
+.antes-txt .t.a{color:var(--tinta-2)}
+.dica-ad{font-size:13px;letter-spacing:.06em;color:var(--tinta-2)}
+
+/* 6 · carta de serviços */
+.carta .cab{margin-bottom:46px}
+.cardapio{position:relative;background:var(--papel);border:1px solid var(--fio-forte);outline:1px solid var(--fio);outline-offset:-9px;
+  padding:clamp(30px,6vw,64px) clamp(20px,5vw,64px);display:grid;gap:52px}
+.grupo{display:grid;gap:22px;align-content:start}
+.carta{overflow-x:clip}
+.grupo-foto{margin:0 0 6px;aspect-ratio:3/2;overflow:hidden;border-radius:999px 999px 0 0;background:var(--linho)}
+.grupo-foto img{width:100%;height:100%;object-fit:cover}
+.grupo-t{font:500 11.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--cobre);display:flex;align-items:center;gap:14px}
+.grupo-t::after{content:"";flex:1;height:1px;background:var(--fio)}
+.itens{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.linha{display:flex;align-items:baseline;gap:10px}
+.nome{font:500 clamp(23px,5.6vw,28px)/1.15 var(--serif)}
+.pont{flex:1;min-width:24px;border-bottom:1px dotted var(--fio-forte);transform:translateY(-6px)}
+.preco{font:500 15.5px/1.2 var(--sans);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preco small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin-right:5px}
+.var{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.var b{font-weight:500;color:var(--tinta)}
+.desc{font:italic 400 18px/1.4 var(--serif);color:var(--tinta-2);margin-top:6px;max-width:44ch}
+.experiencia-inclusa{margin-top:6px;padding-top:26px;border-top:1px solid var(--fio);display:grid;gap:12px}
+.experiencia-inclusa p:first-child{font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--tinta-2)}
+.experiencia-inclusa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font:italic 400 21px/1.3 var(--serif)}
+.carta-pe{margin-top:38px;display:grid;gap:22px}
+.carta-pe .bt{width:100%}
+.carta-prev{position:absolute;z-index:5;width:220px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-2deg);
+  transition:opacity .3s,transform .3s;border-radius:999px 999px 0 0;box-shadow:0 24px 50px rgba(30,24,20,.22);display:none}
+.carta-prev.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+
+/* 7 · a casa */
+.casa{padding-block:clamp(84px,14vw,150px)}
+.casa .cab{margin-bottom:44px}
+.casa .cab h2{font-size:clamp(34px,8.6vw,70px)}
+.casa .cab .lede{max-width:44ch}
+.fita{list-style:none;margin:0;padding:22px var(--gr) 22px var(--gl);display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,380px);gap:12px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gl);scrollbar-width:none;position:relative}
+.fita::-webkit-scrollbar{display:none}
+.quadro{scroll-snap-align:start;min-width:0}
+.quadro figure{margin:0}
+.quadro .q-img{aspect-ratio:4/5;overflow:hidden;background:var(--noite-2);position:relative}
+.quadro img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.quadro figcaption{display:grid;gap:4px;margin-top:14px}
+.q-n{font:500 11px/1 var(--sans);letter-spacing:.26em;color:var(--cobre-luz)}
+.q-t{font:500 26px/1.1 var(--serif)}
+.q-l{font:italic 400 18px/1.35 var(--serif);color:var(--claro-2)}
+.perfura{height:10px;margin-inline:var(--gl) var(--gr);opacity:.22;
+  background:radial-gradient(circle at 50% 50%,var(--claro) 0 2.2px,transparent 2.8px) 0 0/22px 10px repeat-x}
+.casa-pe{margin-top:48px;display:grid;gap:26px}
+.casa-pe blockquote{margin:0;font:400 clamp(24px,6vw,38px)/1.25 var(--serif);max-width:30ch}
+.casa-pe cite{display:block;margin-top:12px;font:400 13px/1.4 var(--sans);font-style:normal;letter-spacing:.08em;color:var(--claro-2)}
+.casa-pe .bt{width:100%}
+
+/* 8 · cada rosto */
+.rosto-grade{display:grid;gap:40px;align-items:center}
+.rosto-foto{margin:0;position:relative;aspect-ratio:900/1180;overflow:hidden;border-radius:999px 999px 0 0;background:var(--linho);max-width:560px}
+.rosto-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rosto-foto svg{position:absolute;inset:0;width:100%;height:100%}
+.ln{stroke:var(--cobre-luz);stroke-width:2.2;fill:none;vector-effect:non-scaling-stroke}
+.ln.eixo{stroke-dasharray:3 7;stroke-width:1.4}
+.rot{font:500 34px var(--sans);letter-spacing:.14em;fill:#FBFAF6;paint-order:stroke;stroke:rgba(19,16,13,.5);stroke-width:6px}
+.tick{stroke:#FBFAF6;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.terco{font:400 28px var(--sans);fill:#FBFAF6;paint-order:stroke;stroke:rgba(19,16,13,.5);stroke-width:6px}
+.js .rosto-foto.in .ln:not(.eixo){animation:traco 1.4s cubic-bezier(.3,.6,.2,1) both}
+.js .rosto-foto.in .ln:nth-of-type(3){animation-delay:.18s}.js .rosto-foto.in .ln:nth-of-type(4){animation-delay:.36s}
+@keyframes traco{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 0;stroke-dashoffset:0}}
+.rosto-txt{display:grid;gap:22px}
+.rosto-txt h2{font-size:clamp(36px,9vw,72px)}
+.consultoria{display:grid;gap:10px;max-width:46ch;border-top:1px solid var(--fio-forte);padding-top:20px}
+.consultoria h3{font:500 11.5px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cobre)}
+.consultoria p{font-size:16px;color:var(--tinta-2)}
+.rosto-txt .bt{width:100%}
+
+/* 9 · história */
+.historia{background:var(--gesso)}
+.hist-grade{display:grid;gap:44px}
+.hist-txt{display:grid;gap:18px;max-width:640px}
+.hist-txt .abre{font:500 clamp(25px,6.4vw,36px)/1.22 var(--serif);color:var(--tinta)}
+.hist-txt p{color:#3A302A}
+.hist-txt h3{font-size:30px;margin-top:22px}
+.hist-txt .local{margin-top:12px;font:500 11.5px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--tinta)}
+.hist-foto{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--linho)}
+.hist-foto img{width:100%;height:100%;object-fit:cover}
+.js .hist-foto{clip-path:inset(14% 0 0 0);transition:clip-path 1.4s var(--curva)}
+.js .hist-foto.in{clip-path:inset(0)}
+.citacao{margin:clamp(48px,8vw,88px) 0 0;display:flex;align-items:center;gap:20px;font:italic 400 clamp(26px,6.2vw,42px)/1.2 var(--serif);letter-spacing:-.01em;color:var(--tinta)}
+.citacao::before{content:"";flex:none;width:clamp(28px,6vw,64px);height:1px;background:var(--cobre)}
+.citacao em{color:var(--cobre)}
+
+/* 10 · equipe */
+.equipe{background:var(--linho)}
+.time{list-style:none;margin:44px 0 0;padding:0 var(--gr) 6px var(--gl);display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,360px);gap:16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gl);scrollbar-width:none}
+.time::-webkit-scrollbar{display:none}
+.membro{scroll-snap-align:start;display:grid;gap:14px;align-content:start;min-width:0}
+.membro-foto{margin:0 0 6px;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 0 0;background:var(--gesso)}
+.membro-foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.cargo{font:500 11px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cobre)}
+.membro h3{font-size:32px;line-height:1.05}
+.bio{color:var(--tinta-2);font-size:16px}
+.membro details{font-size:16px;color:var(--tinta-2)}
+.membro summary{cursor:pointer;list-style:none;font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);padding:6px 0}
+.membro summary::-webkit-details-marker{display:none}
+.membro summary::after{content:" +";color:var(--cobre)}
+.membro details[open] summary::after{content:" −"}
+.membro details p{margin-top:10px}
+.membro .bt-link{margin-top:6px;justify-self:start}
+
+/* 11 · avaliações */
+.aval.sec{padding-block:clamp(64px,9vw,104px)}
+.aval-grade{display:grid;gap:36px}
+.nota-bloco{display:grid;gap:10px;justify-items:start}
+.nota-num{font:500 clamp(96px,26vw,168px)/.8 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;padding-bottom:.11em}
+.nota-txt{font:italic 400 clamp(24px,6vw,34px)/1 var(--serif);color:var(--cobre-luz)}
+.estrelas{display:flex;gap:6px;margin-top:6px}
+.estrelas svg{width:18px;height:18px}
+.estrelas .f{fill:var(--cobre-luz)}
+.estrelas .v{fill:rgba(243,238,231,.16)}
+.js .estrelas .f{clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--curva)}
+.js .aval.in .estrelas .f{clip-path:inset(0)}
+.js .aval.in .estrelas svg:nth-child(2) .f{transition-delay:.12s}.js .aval.in .estrelas svg:nth-child(3) .f{transition-delay:.24s}
+.js .aval.in .estrelas svg:nth-child(4) .f{transition-delay:.36s}.js .aval.in .estrelas svg:nth-child(5) .f{transition-delay:.48s}
+.nota-sub{color:var(--claro-2)}
+.marquee{overflow:hidden;margin-inline:calc(-1 * var(--gl)) calc(-1 * var(--gr));mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{padding-left:var(--gl)}
+.marquee-trilho{display:flex;width:max-content}
+.js .marquee-trilho{animation:passa 48s linear infinite}
+.marquee:hover .marquee-trilho,.marquee:focus-within .marquee-trilho{animation-play-state:paused}
+@keyframes passa{to{transform:translateX(-50%)}}
+.marquee blockquote{margin:0 48px 0 0;width:min(74vw,400px);display:grid;gap:12px;align-content:start}
+.marquee blockquote p{font:400 clamp(20px,5vw,27px)/1.3 var(--serif)}
+.marquee cite{font:400 13px/1.4 var(--sans);font-style:normal;letter-spacing:.08em;color:var(--claro-2)}
+
+/* 12 · diário */
+.artigos{list-style:none;margin:44px 0 0;padding:0;display:grid;border-top:1px solid var(--fio-forte)}
+.artigo{border-bottom:1px solid var(--fio-forte)}
+.artigo article{display:grid;gap:8px;padding:24px 0}
+.cat{font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cobre)}
+.artigo h3{font-size:clamp(25px,6.2vw,34px);line-height:1.12}
+.artigo p{color:var(--tinta-2);font-size:16px;max-width:52ch}
+.breve{font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-2);border:1px solid var(--fio-forte);padding:6px 9px;justify-self:start;margin-top:4px}
+
+/* 13 · visite */
+.visite{position:relative;overflow:hidden}
+.visite .arco-fio{position:absolute;right:-18vw;top:6%;width:min(80vw,720px);aspect-ratio:3/4;border:1px solid var(--fio-claro);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.visite-grade{position:relative;display:grid;gap:52px}
+.visite h2{font-size:clamp(36px,9.4vw,76px);max-width:15ch}
+.visite .lede{margin-top:22px;max-width:42ch}
+.visite .acao{margin-top:32px;display:grid;gap:14px;justify-items:start}
+.visite .acao .bt{width:100%}
+.zap-num{font-size:15px;color:var(--claro-2)}
+.zap-num b{color:var(--claro);font-weight:500;letter-spacing:.04em;user-select:all;font-variant-numeric:tabular-nums}
+.info{display:grid;gap:34px}
+.info h3{font:500 11.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--cobre-luz);margin-bottom:12px}
+.info address{font:400 clamp(24px,6vw,30px)/1.3 var(--serif);font-style:normal}
+.info .bt-link{margin-top:14px}
+.horas{margin:0;display:grid;gap:8px;max-width:380px}
+.horas div{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--fio-claro);padding-bottom:8px}
+.horas dt{color:var(--claro-2)}.horas dd{margin:0;font-variant-numeric:tabular-nums}
+/* mapa do Google; se o quadro não carregar, fica o cartão com o link */
+.mapa{position:relative;margin-top:24px;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--fio-claro);background:#1A1612}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s ease;filter:saturate(.45) contrast(.96)}
+.mapa.ok iframe{opacity:1}
+.mapa-alt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;
+  background:linear-gradient(rgba(243,238,231,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(243,238,231,.05) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(60% 70% at 50% 45%,#2A231D,#16120F)}
+.mapa-alt .pino{width:16px;height:16px;border-radius:50% 50% 50% 0;background:var(--cobre-luz);transform:rotate(-45deg);box-shadow:0 0 0 7px rgba(214,165,124,.16)}
+.mapa-alt p{font:400 20px/1.3 var(--serif);color:var(--claro)}
+.mapa-alt .bt-link{margin-top:0}
+
+/* rodapé */
+.rodape{background:var(--noite);color:var(--claro-2);border-top:1px solid var(--fio-claro);padding-block:56px calc(120px + env(safe-area-inset-bottom, 0px));font-size:14.5px}
+.rodape-grade{display:grid;gap:22px}
+.rodape .marca{color:var(--claro);justify-self:start}
+.rodape .assin{font:italic 400 24px/1.3 var(--serif);color:var(--claro)}
+.rodape-links{display:flex;flex-wrap:wrap;gap:12px 26px}
+.rodape-links a,.rodape-links button{color:var(--claro);background:none;border:0;padding:0;cursor:pointer;font-size:14.5px;text-decoration:underline;text-underline-offset:4px}
+
+/* barra fixa no celular */
+.barra-cel{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gl);
+  background:rgba(19,16,13,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--fio-claro);
+  transform:translateY(110%);transition:transform .5s var(--curva)}
+.barra-cel.vis{transform:none}
+.menu-aberto .barra-cel{transform:translateY(110%)}
+.barra-cel .bt{width:100%;min-height:50px}
+
+/* revelações ao rolar: o estado de repouso continua visível */
+.js [data-rev]{transition:opacity 1.1s var(--curva),transform 1.1s var(--curva)}
+.js [data-rev]:not(.in){opacity:.18;transform:translateY(26px)}
+.js [data-rev="2"]{transition-delay:.1s}.js [data-rev="3"]{transition-delay:.2s}
+
+/* privacidade */
+#priv{border:0;padding:0;max-width:min(640px,calc(100vw - 32px));background:var(--gesso);color:var(--tinta)}
+#priv::backdrop{background:rgba(19,16,13,.7)}
+#priv .priv-in{padding:30px 26px;display:grid;gap:14px;max-height:80vh;overflow:auto}
+#priv h2{font-size:34px}
+#priv p{color:var(--tinta-2);font-size:16px}
+
+/* ───────── telas maiores ───────── */
+@media (min-width:760px){
+  .hero .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+  .hero .acoes .bt,.exp-cta .bt,.carta-pe .bt,.casa-pe .bt,.rosto-txt .bt,.visite .acao .bt{width:auto}
+  .antes-txt .t{font-size:28px}
+  .aba{padding:12px 16px;font-size:11.5px;letter-spacing:.18em}
+  .cine .wrap{padding-bottom:clamp(56px,10vw,110px)}
+  .cine-frase{max-width:22ch}
+  .carta-pe,.casa-pe,.rosto-txt{justify-items:start}
+  .rodape-grade{grid-template-columns:auto 1fr auto;align-items:center;gap:28px 48px}
+  .rodape .legal{grid-column:1/-1}
+  .barra-cel{display:none}
+}
+@media (min-width:1024px){
+  .topo .wrap{grid-template-columns:1fr auto 1fr;height:78px}
+  .topo nav{display:flex;gap:30px;justify-self:start}
+  .topo nav a{font:500 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:8px 0;
+    background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+  .topo nav a:hover{background-size:100% 1px}
+  .topo .marca{justify-self:center;grid-column:2;grid-row:1}
+  .topo .marca .v{font-size:26px}
+  .bt-menu{display:none}
+  .topo .bt-topo{display:inline-flex;justify-self:end;min-height:44px;padding:8px 20px;font-size:11.5px;background:transparent;color:inherit;border-color:currentColor}
+  .topo .bt-topo:hover{background:var(--cobre);border-color:var(--cobre);color:var(--claro)}
+
+  .hero{align-items:center}
+  .hero-txt{text-align:center;padding-bottom:0;padding-top:110px}
+  .hero-txt .sub{margin-inline:auto}
+  .hero .acoes{justify-content:center}
+  .rolar{left:50%;right:auto;transform:translateX(-50%);writing-mode:horizontal-tb}
+  .hero-midia{background-image:url("img/poster-desk.webp")}
+  .pelicula{background:
+    radial-gradient(44% 38% at 50% 55%,rgba(19,16,13,.5),rgba(19,16,13,0) 100%),
+    linear-gradient(180deg,rgba(19,16,13,.55) 0%,rgba(19,16,13,.08) 26%,rgba(19,16,13,.12) 64%,rgba(19,16,13,.78) 100%)}
+  .leds i{top:46%;height:72%}
+  .leds i:nth-child(1){right:9%}.leds i:nth-child(2){right:5.5%}.leds i:nth-child(3){right:2%}
+
+  .consc .wrap{grid-template-columns:auto minmax(0,1fr);column-gap:80px;row-gap:22px}
+  .tempo{grid-column:1;grid-row:1 / span 2;align-self:center}
+  .fato{grid-column:2;grid-row:1;align-self:end}
+  .ref{grid-column:2;grid-row:2;align-self:start}
+  .frase{grid-column:1/-1;grid-row:3}
+  .frase-nv{grid-column:1/-1;grid-row:4}
+
+  /* a seção fica fixa na tela e cada momento troca foto e texto juntos, no mesmo ponto da rolagem */
+  .exp{padding-bottom:0}
+  .exp-pin{position:relative;margin-top:8px}
+  .exp-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:88px;align-items:center;max-width:1320px;margin:0 auto;
+    padding:calc(78px + 3vh) var(--gr) 5vh var(--gl)}
+  .pinado .exp-corpo{position:sticky;top:0;height:100vh}
+  .exp-corpo .exp-cta{padding-inline:0;margin-inline:0}
+  .exp-midia{display:block;position:relative;justify-self:end;height:min(70vh,640px);aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--linho)}
+  .exp-midia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.4s var(--curva)}
+  .exp-midia img.on{opacity:1;transform:none}
+  .exp-lado{display:grid;gap:36px;align-content:center;max-width:520px}
+  .exp-cont{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:var(--claro);font:500 12px/1 var(--sans);letter-spacing:.24em;
+    background:rgba(19,16,13,.4);padding:9px 14px;font-variant-numeric:tabular-nums}
+  .trilho{display:grid;gap:40px;margin:0;padding:0;overflow:visible;grid-auto-flow:row;grid-auto-columns:auto}
+  .pinado .trilho{gap:0}
+  .pinado .passo{grid-area:1 / 1}
+  .passo{gap:0}
+  .passo-foto{display:none}
+  .passo-n{font-size:44px}
+  .passo h3{font-size:clamp(46px,4.2vw,62px)}
+  .passo p{font-size:19px;max-width:34ch}
+  .js .pinado .passo{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s var(--curva);pointer-events:none}
+  .js .pinado .passo.ativo{opacity:1;transform:none;pointer-events:auto}
+  .pinado .exp-indice{display:grid;list-style:none;margin:0;padding:0;border-top:1px solid var(--fio)}
+  .exp-indice button{display:flex;align-items:baseline;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--fio);padding:11px 0;cursor:pointer;
+    font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-2);text-align:left;position:relative;transition:color .3s}
+  .exp-indice button span{font:italic 400 17px/1 var(--serif);letter-spacing:0;color:var(--cobre)}
+  .exp-indice button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--tinta);transition:width .5s var(--curva)}
+  .exp-indice button[aria-current="step"]{color:var(--tinta)}
+  .exp-indice button[aria-current="step"]::after{width:100%}
+  .prog{display:none}
+  .exp-cta{margin-top:0}
+
+  .antes-grade{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;column-gap:80px;row-gap:40px;align-items:start}
+  .antes-cab{grid-column:1;grid-row:1}
+  .comparar{grid-column:2;grid-row:1 / span 2;position:sticky;top:110px}
+  .antes-txt{grid-column:1;grid-row:2}
+
+  .cardapio{grid-template-columns:1fr 1fr;column-gap:72px;row-gap:56px}
+  .grupo-foto{aspect-ratio:2/1}
+  .grupo.g-barba{grid-row:span 2}
+  .experiencia-inclusa{grid-column:1/-1}
+  .carta-prev{display:block}
+
+  .casa-pin{position:relative}
+  .casa-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .pinado .fita{overflow:visible;scroll-snap-type:none;grid-auto-columns:clamp(260px,min(27vw,50vh),420px);gap:22px;will-change:transform;width:max-content}
+  .rosto-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
+  .rosto-foto{width:min(100%,500px,calc(76vh * 900 / 1180));justify-self:end}
+  .hist-grade{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+  .time{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;padding:0;margin-inline:auto;max-width:1320px;padding-left:var(--gl);padding-right:var(--gr);gap:26px}
+  .aval-grade{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);align-items:center;gap:56px}
+  .artigos{grid-template-columns:1fr 1fr;column-gap:56px;border-top:0}
+  .artigo{border-top:1px solid var(--fio-forte);border-bottom:0}
+  .artigo:nth-last-child(-n+2){border-bottom:1px solid var(--fio-forte)}
+  .visite-grade{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:80px;align-items:end}
+  .visite .arco-fio{right:6vw;top:12%;width:min(34vw,520px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .intro{display:none}
+  .js [data-rev]:not(.in){opacity:1;transform:none}
+  .js .frase .w{opacity:1}
+  .js .consc .num{filter:none;opacity:1}
+  .js .cine:not(.in) .cine-frase .l > span{transform:none}
+  .js .hist-foto{clip-path:none}
+  .js .estrelas .f{clip-path:none}
+  .js .passo{opacity:1}
+}
+</style>
+<script>document.documentElement.classList.add("js");setTimeout(function(){var r=document.documentElement,i=document.getElementById("intro");r.classList.add("cena","hero-pronto");if(i)i.remove()},7000)</script>
+</head>
+<body>
+
+<div class="site" id="site">
+
+<div class="intro" id="intro" aria-hidden="true"><b></b><b></b>
+  <span class="marca"><span class="v">VIS<i>V</i>GE</span><span class="c">CONCEPT</span></span>
+</div>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <nav aria-label="Seções">
+      <a href="#a-casa">A casa</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a>
+    </nav>
+    <a class="marca" href="#inicio" aria-label="Visage Concept, voltar ao início"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span></a>
+    <a class="bt bt-topo" href="#visite" data-zap="geral" data-orig="topo">Marcar horário</a>
+    <button class="bt-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="menu-cel"><span>Menu</span><span class="tracos" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<div class="menu-cel" id="menu-cel">
+  <nav aria-label="Menu">
+    <a href="#a-casa">A casa <small>01</small></a>
+    <a href="#equipe">Equipe <small>02</small></a>
+    <a href="#avaliacoes">Avaliações <small>03</small></a>
+    <a href="#visite">Visite <small>04</small></a>
+  </nav>
+  <div class="menu-pe">
+    <a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="menu">Marcar horário</a>
+    <p>Portugal Center, loja 16 · Lagoa Nova, Natal/RN</p>
+  </div>
+</div>
+
+<main>
+
+  <!-- 1 · Abertura -->
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero-midia" id="hero-midia" aria-hidden="true">
+      <!-- Vídeo em loop, sem som: vertical no celular, horizontal (tríptico) no desktop. O script escolhe a versão pela largura da tela. -->
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="auto"
+        data-cel="video/abertura-cel.mp4" data-desk="video/abertura-desk.mp4"></video>
+      <div class="pelicula"></div>
+      <div class="grao"></div>
+      <div class="leds"><i></i><i></i><i></i></div>
+    </div>
+    <div class="hero-txt wrap" id="hero-txt">
+      <p class="sobre">Visagismo · Lagoa Nova, Natal</p>
+      <h1 id="h1"><span class="l"><span style="--i:0">A sua imagem</span></span><span class="l"><span style="--i:1">fala <em>antes</em> de você.</span></span></h1>
+      <p class="sub">Conheça o seu salão de beleza masculino.</p>
+      <div class="acoes">
+        <a class="bt bt-claro" href="#visite" data-zap="consultoria" data-orig="abertura">Agendar minha consultoria de visagismo</a>
+        <a class="bt-link" href="#experiencia">Conhecer a Visage</a>
+      </div>
+    </div>
+    <a class="rolar" href="#experiencia" aria-label="Rolar para a próxima seção"><span>Role</span><i></i></a>
+  </section>
+
+  <!-- 2 · Visage Experience -->
+  <section class="exp" id="experiencia" aria-labelledby="h-exp">
+    <div class="wrap exp-cab cab">
+      <p class="sobre">Visage Experience</p>
+      <h2 id="h-exp" data-rev>Aqui, você <em>desacelera</em>.</h2>
+      <p class="lede" data-rev="2">A correria fica do lado de fora. Aqui você descansa e recarrega para o dia a dia, num lugar onde se sente confortável, cuidado e seguro. Além da imagem, a Visage entrega uma pausa.</p>
+    </div>
+    <div class="exp-pin" id="exp-pin">
+      <div class="exp-corpo">
+        <div class="exp-midia" aria-hidden="true">
+          <img class="on" data-i="0" src="img/x-intencao.webp" alt="" loading="lazy">
+          <img data-i="1" src="img/x-leitura.webp" alt="" loading="lazy">
+          <img data-i="2" src="img/x-desenho.webp" alt="" loading="lazy">
+          <img data-i="3" src="img/x-ritual.webp" alt="" loading="lazy">
+          <img data-i="4" src="img/x-cuidado.webp" alt="" loading="lazy">
+          <span class="exp-cont"><span id="exp-atual">01</span> / 05</span>
+        </div>
+        <div class="exp-lado">
+          <ol class="trilho" id="trilho">
+            <li class="passo ativo" data-i="0">
+              <figure class="passo-foto"><img src="img/x-intencao.webp" width="900" height="1350" alt="O visagista conversa com o cliente antes de começar." loading="lazy"></figure>
+              <div><span class="passo-n">01</span><h3>Acolhida</h3><p>Você chega, toma um café e conversa sem pressa com quem vai te atender: o seu momento, a sua rotina e onde você quer chegar.</p></div>
+            </li>
+            <li class="passo" data-i="1">
+              <figure class="passo-foto"><img src="img/x-leitura.webp" width="900" height="1125" alt="O visagista umedece o cabelo do cliente e observa como os fios caem." loading="lazy"></figure>
+              <div><span class="passo-n">02</span><h3>Olhar</h3><p>Com calma, o visagista observa o seu rosto, os fios e a barba. Você entende cada escolha antes de começar.</p></div>
+            </li>
+            <li class="passo" data-i="2">
+              <figure class="passo-foto"><img src="img/x-desenho.webp" width="900" height="1125" alt="Com a tesoura, o profissional desenha o corte de um cliente." loading="lazy"></figure>
+              <div><span class="passo-n">03</span><h3>Cuidado</h3><p>Corte e barba feitos com técnica e atenção aos detalhes, sem pressa, no tempo que o seu visual pede.</p></div>
+            </li>
+            <li class="passo" data-i="3">
+              <figure class="passo-foto"><img src="img/x-ritual.webp" width="900" height="1350" alt="Cliente relaxa no lavatório enquanto o profissional lava o cabelo." loading="lazy"></figure>
+              <div><span class="passo-n">04</span><h3>Pausa</h3><p>Lavagem com vapor de ozônio e massagem capilar. Um momento para fechar os olhos e descansar de verdade.</p></div>
+            </li>
+            <li class="passo" data-i="4">
+              <figure class="passo-foto"><img src="img/x-cuidado.webp" width="900" height="1350" alt="Gabriel Macedo sorri enquanto ajusta o cabelo de um cliente na cadeira." loading="lazy"></figure>
+              <div><span class="passo-n">05</span><h3>Renovação</h3><p>Você sai renovado e pronto para a correria, sabendo como cuidar do visual em casa.</p></div>
+            </li>
+          </ol>
+          <ol class="exp-indice" aria-label="Momentos da Visage Experience">
+            <li><button type="button" data-i="0" aria-current="step"><span>01</span>Acolhida</button></li>
+            <li><button type="button" data-i="1"><span>02</span>Olhar</button></li>
+            <li><button type="button" data-i="2"><span>03</span>Cuidado</button></li>
+            <li><button type="button" data-i="3"><span>04</span>Pausa</button></li>
+            <li><button type="button" data-i="4"><span>05</span>Renovação</button></li>
+          </ol>
+          <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+          <div class="wrap exp-cta"><a class="bt bt-escuro" href="#visite" data-zap="consultoria" data-orig="experiencia">Agendar consulta de visagismo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Consciência -->
+  <section class="consc escuro" id="consciencia" aria-label="Primeira impressão">
+    <div class="wrap">
+      <p class="tempo"><span class="num">0,1</span><span class="un">segundo</span></p>
+      <p class="fato" data-rev>É o tempo que alguém leva para formar uma impressão sobre o seu rosto.</p>
+      <div class="ref" data-rev="2">
+        <p class="ref-t">Fonte · Estudo da Universidade de Princeton</p>
+        <p class="ref-c">Willis, J. e Todorov, A. (2006). <i>First impressions: making up your mind after a 100-ms exposure to a face.</i> Psychological Science, 17(7), 592–598.</p>
+        <a class="bt-link" href="https://pubmed.ncbi.nlm.nih.gov/16866745/" target="_blank" rel="noopener">Ler o estudo</a>
+      </div>
+      <p class="frase" id="frase">A pergunta não é se a sua imagem fala. É o que ela está comunicando.</p>
+      <p class="frase-nv" data-rev>Cabelo, barba e expressão fazem parte da sua comunicação não verbal. Eles dizem algo sobre você antes da primeira palavra.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Quebra cinematográfica -->
+  <section class="cine" id="cine" aria-label="Posicionamento">
+    <div class="cine-midia"><picture><source media="(min-width:900px)" srcset="img/q-salao-wide.webp"><img id="cine-img" src="img/q-salao.webp" width="1000" height="1500" alt="O salão da Visage em atendimento: profissionais cortando o cabelo de clientes lado a lado, sob as linhas de luz do teto." loading="lazy"></picture></div>
+    <div class="wrap">
+      <p class="cine-frase"><span class="l"><span>Não é apenas um corte.</span></span><span class="l"><span>É o seu <em class="pos">posicionamento</em></span></span><span class="l"><span>falando através da sua imagem.</span></span></p>
+    </div>
+  </section>
+
+  <!-- 5 · Antes e depois -->
+  <section class="antes sec" id="antes-e-depois" aria-labelledby="h-ad">
+    <div class="wrap antes-grade">
+      <div class="antes-cab cab">
+        <p class="sobre">Antes e depois</p>
+        <h2 id="h-ad" data-rev>O que muda quando a sua imagem tem <em>direção</em>.</h2>
+        <p class="lede" data-rev="2">Mais do que o espelho, muda o jeito como você entra numa sala.</p>
+        <div class="abas" role="tablist" aria-label="Dimensões do antes e depois">
+          <button class="aba" role="tab" aria-selected="true" data-aba="0" type="button">Imagem</button>
+          <button class="aba" role="tab" aria-selected="false" data-aba="1" type="button">Segurança</button>
+          <button class="aba" role="tab" aria-selected="false" data-aba="2" type="button">Autoconfiança</button>
+        </div>
+      </div>
+      <div class="comparar" id="comparar">
+        <img class="ad-antes" id="ad-antes" src="img/ad-imagem-antes.webp" width="720" height="900" alt="Antes: cliente de cabelo cheio, com a franja caída sobre a testa.">
+        <img class="ad-depois" id="ad-depois" src="img/ad-imagem-depois.webp" width="720" height="900" alt="Depois: o mesmo cliente com o corte finalizado, o cabelo penteado para o lado e a barba alinhada.">
+        <span class="rot-ad a" aria-hidden="true">Antes</span><span class="rot-ad d" aria-hidden="true">Depois</span>
+        <span class="alca" aria-hidden="true"></span>
+        <input type="range" id="ad-range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
+      </div>
+      <div class="antes-txt">
+        <div class="par" aria-live="polite">
+          <div><p class="tag">Antes</p><p class="t a" id="ad-a">Um corte escolhido pela foto de outra pessoa, que não conversa com o seu rosto.</p></div>
+          <div><p class="tag d">Depois</p><p class="t" id="ad-d">Proporções equilibradas e um visual que trabalha a seu favor, todos os dias.</p></div>
+        </div>
+        <p class="dica-ad">Arraste a linha sobre a foto para comparar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Serviços -->
+  <section class="carta sec" id="servicos" aria-labelledby="h-serv">
+    <div class="wrap">
+      <div class="cab">
+        <p class="sobre">Nossos serviços</p>
+        <h2 id="h-serv" data-rev>A carta da <em>casa</em>.</h2>
+        <p class="lede" data-rev="2">Aqui, todos os serviços já aplicam o visagismo na prática. Nenhum é feito sem estar de acordo com o seu objetivo e a sua imagem.</p>
+      </div>
+      <div class="cardapio" id="cardapio">
+        <div class="grupo">
+          <figure class="grupo-foto"><img src="img/c-cabelo.webp" alt="Detalhe da tesoura cortando uma mecha entre os dedos." loading="lazy"></figure>
+          <h3 class="grupo-t">Cabelo</h3>
+          <ul class="itens">
+            <li class="item" data-img="img/h-corte.webp"><div class="linha"><span class="nome">Corte</span><span class="pont"></span><span class="preco"><small>a partir de</small>R$ 90</span></div>
+              <p class="desc">Desenhado a partir da leitura do seu rosto, do tipo de fio e da sua rotina.</p></li>
+            <li class="item" data-img="img/x-rotina.webp"><div class="linha"><span class="nome">Alinhamento de fios</span><span class="pont"></span><span class="preco"><small>a partir de</small>R$ 200</span></div>
+              <p class="desc">Fios mais disciplinados e fáceis de finalizar no dia a dia.</p></li>
+            <li class="item" data-img="img/c-hidratacao.webp"><div class="linha"><span class="nome">Hidratação</span><span class="pont"></span><span class="preco">R$ 80</span></div>
+              <p class="desc">Reposição de água e nutrientes para fios com brilho, maciez e movimento.</p></li>
+          </ul>
+        </div>
+        <div class="grupo g-barba">
+          <figure class="grupo-foto"><img src="img/h-barba.webp" alt="Profissional apara a barba de um cliente com a máquina." loading="lazy" style="object-position:50% 40%"></figure>
+          <h3 class="grupo-t">Barba e rosto</h3>
+          <ul class="itens">
+            <li class="item" data-img="img/h-barba.webp"><div class="linha"><span class="nome">Barba</span><span class="pont"></span><span class="preco">R$ 90</span></div>
+              <p class="desc">Contorno, volume e acabamento pensados para as proporções do seu rosto.</p></li>
+            <li class="item"><div class="linha"><span class="nome">Limpeza facial</span><span class="pont"></span><span class="preco">R$ 70</span></div>
+              <p class="desc">Pele limpa e renovada, para o rosto acompanhar o corte.</p></li>
+            <li class="item"><div class="linha"><span class="nome">Sobrancelha</span><span class="pont"></span><span class="preco"><small>a partir de</small>R$ 40</span></div>
+              <p class="var"><span>Na navalha <b>R$ 40</b></span><span>Na cera <b>R$ 60</b></span></p>
+              <p class="desc">Desenho discreto, que limpa o olhar sem perder a naturalidade.</p></li>
+            <li class="item"><div class="linha"><span class="nome">Depilação</span><span class="pont"></span><span class="preco"><small>cada</small>R$ 40</span></div>
+              <p class="var"><span>Sobrancelha, orelha e nariz</span></p>
+              <p class="desc">O cuidado com os detalhes que fazem diferença de perto.</p></li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <h3 class="grupo-t">Mãos e pés</h3>
+          <ul class="itens">
+            <li class="item"><div class="linha"><span class="nome">Manicure</span><span class="pont"></span><span class="preco"><small>a partir de</small>R$ 45</span></div>
+              <p class="var"><span>Mãos e pés <b>R$ 70</b></span><span>Só mãos ou só pés <b>R$ 45</b></span></p>
+              <p class="desc">Mãos e pés cuidados, com acabamento natural.</p></li>
+          </ul>
+        </div>
+        <div class="experiencia-inclusa">
+          <p>Faz parte da experiência</p>
+          <ul><li>Café</li><li>Água com gás</li><li>Lavagem com vapor de ozônio</li><li>Massagem capilar</li><li>Produtos Premium</li><li>Ambiente tranquilo e familiar</li><li>Som ambiente aconchegante</li></ul>
+        </div>
+        <img class="carta-prev" id="carta-prev" alt="" aria-hidden="true">
+      </div>
+      <div class="carta-pe">
+        <a class="bt bt-escuro" href="#visite" data-zap="geral" data-orig="servicos">Marcar o meu horário</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · A casa -->
+  <section class="casa escuro" id="a-casa" aria-labelledby="h-casa">
+    <div class="wrap cab">
+      <p class="sobre">A casa</p>
+      <h2 id="h-casa" data-rev>Do café ao atendimento. Da técnica ao resultado. <em>Do primeiro contato ao espelho.</em></h2>
+      <p class="lede" data-rev="2">Um lugar para desacelerar: aqui você encontra conforto e tempo para si antes de voltar para a correria do dia a dia.</p>
+    </div>
+    <div class="casa-pin" id="casa-pin">
+      <div class="casa-sticky">
+        <div class="perfura" aria-hidden="true"></div>
+        <ol class="fita" id="fita">
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-chegada.webp" alt="Fachada da Visage Concept: o letreiro em relevo e as linhas de luz atrás do vidro." loading="lazy"></div><figcaption><span class="q-n">01</span><span class="q-t">A chegada</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-contato.webp" alt="Na entrada da Visage, um cliente conversa com a equipe antes do atendimento." loading="lazy"></div><figcaption><span class="q-n">02</span><span class="q-t">O primeiro contato</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-cafe.webp" alt="Xícara de café com um biscoito no pires e um copo d’água sobre a mesa." loading="lazy"></div><figcaption><span class="q-n">03</span><span class="q-t">O café</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-atendimento.webp" alt="Profissional de camisa branca sorri enquanto corta o cabelo comprido de um cliente." loading="lazy"></div><figcaption><span class="q-n">04</span><span class="q-t">O atendimento</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-lavatorio.webp" alt="Cliente de olhos fechados no lavatório enquanto o profissional lava o cabelo." loading="lazy"></div><figcaption><span class="q-n">05</span><span class="q-t">O lavatório</span><span class="q-l">Pausa, presença e bem-estar.</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-tecnica.webp" alt="Detalhe da tesoura cortando a mecha presa entre os dedos." loading="lazy"></div><figcaption><span class="q-n">06</span><span class="q-t">A técnica</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-acabamento.webp" alt="Profissional faz o acabamento da barba de um cliente reclinado na cadeira." loading="lazy"></div><figcaption><span class="q-n">07</span><span class="q-t">O acabamento</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-espelho.webp" alt="Cliente se olha no espelho enquanto o profissional ajusta o penteado." loading="lazy"></div><figcaption><span class="q-n">08</span><span class="q-t">O espelho</span></figcaption></figure></li>
+        </ol>
+        <div class="perfura" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap casa-pe">
+      <blockquote data-rev>“Um ambiente de altíssimo nível, tudo muito bem pensado, desde a estrutura até os mínimos detalhes.”<cite>Whallas L., no Google</cite></blockquote>
+      <a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="a-casa">Marcar o meu horário</a>
+    </div>
+  </section>
+
+  <!-- 8 · Cada rosto -->
+  <section class="rosto sec" aria-labelledby="h-rosto">
+    <div class="wrap rosto-grade">
+      <figure class="rosto-foto" id="rosto-foto">
+        <img src="img/r-retrato.webp" width="900" height="1180" alt="Retrato frontal de um homem de óculos e barba, com os três terços do rosto marcados sobre a foto." loading="lazy">
+        <svg viewBox="0 0 900 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <line class="ln eixo" x1="464" y1="91" x2="464" y2="730"/>
+          <line class="ln" x1="307" y1="322" x2="633" y2="322" pathLength="1"/>
+          <line class="ln" x1="271" y1="481" x2="655" y2="481" pathLength="1"/>
+          <line class="ln" x1="316" y1="639" x2="610" y2="639" pathLength="1"/>
+          <text class="rot" x="650" y="316">TERÇO<tspan x="650" dy="39">SUPERIOR</tspan></text>
+          <text class="rot" x="672" y="475">TERÇO<tspan x="672" dy="39">MÉDIO</tspan></text>
+          <text class="rot" x="628" y="633">TERÇO<tspan x="628" dy="39">INFERIOR</tspan></text>
+          <line class="tick" x1="183" y1="277" x2="183" y2="704"/>
+          <line class="tick" x1="167" y1="277" x2="198" y2="277"/>
+          <line class="tick" x1="167" y1="394" x2="198" y2="394"/>
+          <line class="tick" x1="167" y1="519" x2="198" y2="519"/>
+          <line class="tick" x1="167" y1="704" x2="198" y2="704"/>
+          <text class="terco" x="97" y="346">1/3</text>
+          <text class="terco" x="97" y="467">2/3</text>
+          <text class="terco" x="97" y="622">3/3</text>
+        </svg>
+      </figure>
+      <div class="rosto-txt">
+        <p class="sobre">Visagismo</p>
+        <h2 id="h-rosto" data-rev>Todo rosto tem uma forma de ser <em>valorizado</em>.</h2>
+        <p class="lede" data-rev="2">Os três terços do rosto e a proporção entre eles dizem qual corte trabalha a seu favor. Venha descobrir a do seu.</p>
+        <div class="consultoria" data-rev="3">
+          <h3>Consultoria de Imagem Masculina</h3>
+          <p>A análise considera as proporções do rosto, os seus traços, a sua personalidade, o seu perfil de comportamento e o seu arquétipo. Tudo isso se cruza com o tipo de fio, as suas preferências e a sua rotina de cuidados. Cada escolha é feita para quem está na cadeira, sem receita pronta: um visual que respeita a sua identidade e funciona no dia a dia.</p>
+        </div>
+        <a class="bt bt-escuro" href="#visite" data-zap="consultoria" data-orig="cada-rosto">Agendar consulta de visagismo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Nossa história -->
+  <section class="historia sec" id="sobre" aria-labelledby="h-hist">
+    <div class="wrap hist-grade">
+      <div class="hist-txt">
+        <p class="sobre">Sobre a Visage</p>
+        <h2 id="h-hist" data-rev>Nossa <em>história</em></h2>
+        <p class="abre" data-rev="2">A Visage Concept nasceu de uma visão: transformar o cuidado masculino em uma experiência que vai além da estética.</p>
+        <p>Idealizada a partir da valorização da imagem, da identidade e da individualidade masculina, a Visage foi concebida para romper com o conceito tradicional de barbearia, unindo técnica, sofisticação, cuidado e propósito em um ambiente pensado nos mínimos detalhes.</p>
+        <h3>Nosso propósito</h3>
+        <p>Mais do que cuidar da aparência, queremos contribuir para a forma como cada homem se percebe e se posiciona diante do mundo.</p>
+        <p>Na Visage Concept, cada detalhe carrega um propósito: entregar excelência, construir experiências e valorizar aquilo que torna cada homem único.</p>
+        <p class="local">Portugal Center · Lagoa Nova · Natal/RN</p>
+      </div>
+      <figure class="hist-foto" data-rev-img><img src="img/s-salao.webp" width="1800" height="1200" alt="Interior da Visage: cadeiras de couro, espelhos iluminados, parede de tijolos e profissionais atendendo clientes." loading="lazy"></figure>
+    </div>
+    <div class="wrap"><p class="citacao" data-rev><span>Imagem é expressão, identidade e <em>confiança</em>.</span></p></div>
+  </section>
+
+  <!-- 10 · Profissionais -->
+  <section class="equipe sec" id="equipe" aria-labelledby="h-eq">
+    <div class="wrap cab">
+      <p class="sobre">Equipe</p>
+      <h2 id="h-eq" data-rev>Nossos <em>profissionais</em>.</h2>
+      <p class="lede" data-rev="2">Você escolhe com quem quer ser atendido. Todos trabalham com a mesma leitura antes do corte.</p>
+    </div>
+    <ul class="time">
+      <li class="membro">
+        <figure class="membro-foto"><img src="img/e-gabriel.webp" width="800" height="1000" alt="Retrato de Gabriel Macedo, de camisa branca e óculos, sentado numa cadeira de couro do salão." loading="lazy"></figure>
+        <p class="cargo">CEO e idealizador</p>
+        <h3>Gabriel Macedo</h3>
+        <p class="bio">Com mais de seis anos de trajetória na consultoria de imagem masculina, idealizou a Visage para transformar o cuidado masculino em uma experiência personalizada, pautada pela excelência e pela atenção aos detalhes.</p>
+        <details><summary>Ler mais</summary><p>Como empresário e consultor de imagem, acredita que o verdadeiro diferencial não está apenas no serviço entregue, mas na forma como cada cliente é compreendido, atendido e valorizado. Essa filosofia é o alicerce da Visage Concept.</p></details>
+        <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Gabriel" data-orig="equipe-gabriel">Marcar com o Gabriel</a>
+      </li>
+      <li class="membro">
+        <figure class="membro-foto"><img src="img/e-jarlan.webp" width="800" height="1000" alt="Retrato de Jarlan Teodomiro, de bigode e camisa branca, sobre fundo escuro." loading="lazy"></figure>
+        <p class="cargo">Barbeiro visagista</p>
+        <h3>Jarlan Teodomiro</h3>
+        <p class="bio">Na profissão desde os 14 anos, valoriza um atendimento acolhedor, pautado no carisma e na escuta. Especialidades: visagismo, cortes na tesoura, escovas e penteados.</p>
+        <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Jarlan" data-orig="equipe-jarlan">Marcar com o Jarlan</a>
+      </li>
+      <li class="membro">
+        <figure class="membro-foto"><img src="img/e-lucas.webp" width="800" height="1000" alt="Retrato de Lucas Lourenço, de óculos redondos, no salão." loading="lazy"></figure>
+        <p class="cargo">Consultor de imagem</p>
+        <h3>Lucas Lourenço</h3>
+        <p class="bio">Há mais de dez anos na barbearia, une técnica em corte, barba e acabamento a um olhar aprofundado de visagismo. Já liderou equipes e conduz cada atendimento para que o cliente reconheça e expresse a sua melhor versão.</p>
+        <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Lucas" data-orig="equipe-lucas">Marcar com o Lucas</a>
+      </li>
+      <li class="membro">
+        <figure class="membro-foto"><img src="img/e-roberto.webp" width="800" height="1000" alt="Retrato de Roberto Salles, de óculos, barba e jaqueta marrom." loading="lazy"></figure>
+        <p class="cargo">Consultor de imagem</p>
+        <h3>Roberto Salles</h3>
+        <p class="bio">Vê cabelo, barba e traços do rosto como uma composição que comunica antes das palavras. Com vivência em gestão de equipes, faz da escuta o centro do atendimento: entende o que o cliente quer mudar, como se sente e o que deseja transmitir.</p>
+        <a class="bt-link" href="#visite" data-zap="pessoa" data-nome="Roberto" data-orig="equipe-roberto">Marcar com o Roberto</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 11 · Avaliações -->
+  <section class="aval escuro sec" id="avaliacoes" aria-labelledby="h-aval">
+    <div class="wrap aval-grade">
+      <div class="nota-bloco">
+        <p class="sobre" id="h-aval">Avaliações</p>
+        <p class="nota-num" aria-label="Nota 5,0"><span id="nota">5,0</span></p>
+        <p class="nota-txt">no Google.</p>
+        <div class="estrelas" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path class="v" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/><path class="f" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/></svg>
+          <svg viewBox="0 0 20 20"><path class="v" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/><path class="f" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/></svg>
+          <svg viewBox="0 0 20 20"><path class="v" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/><path class="f" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/></svg>
+          <svg viewBox="0 0 20 20"><path class="v" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/><path class="f" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/></svg>
+          <svg viewBox="0 0 20 20"><path class="v" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/><path class="f" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.4 7.8l6-.8z"/></svg>
+        </div>
+        <p class="nota-sub">57 avaliações, todas de 5 estrelas.</p>
+        <a class="bt-link" href="https://www.google.com/maps/search/?api=1&amp;query=Visage%20Concept%20Natal" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+      </div>
+      <div class="marquee" id="marquee">
+        <div class="marquee-trilho" id="marquee-trilho">
+          <blockquote><p>“Atendimento excelente, equipe muito atenciosa e ambiente super agradável.”</p><cite>Luana A., no Google</cite></blockquote>
+          <blockquote><p>“[…] me deu algumas dicas de como cuidar melhor do meu cabelo.”</p><cite>Lucas Am., no Google</cite></blockquote>
+          <blockquote><p>“Ambiente e serviços impecáveis! Uma experiência realmente diferenciada.”</p><cite>Rodrigo B., no Google</cite></blockquote>
+          <blockquote><p>“Me tornei cliente fiel desde a primeira experiência que tive no local.”</p><cite>Luís Henrique D., no Google</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · Diário -->
+  <section class="diario sec" id="diario" aria-labelledby="h-diario">
+    <div class="wrap">
+      <div class="cab">
+        <p class="sobre">Diário Visage</p>
+        <h2 id="h-diario" data-rev>Visagismo, sem <em>mistério</em>.</h2>
+        <p class="lede" data-rev="2">Leituras curtas para você entender a sua imagem antes de sentar na cadeira.</p>
+      </div>
+      <ul class="artigos">
+        <li class="artigo"><article><span class="cat">Fundamentos</span><h3>O que é visagismo, e o que ele muda no seu corte</h3><p>Como o formato do rosto, os traços e a personalidade entram na escolha do corte e da barba.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">História</span><h3>De onde surgiu o visagismo</h3><p>A origem do termo e o caminho que ele fez até chegar à cadeira do barbeiro.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">Guia</span><h3>Tipos de corte masculino: um guia para pedir certo</h3><p>Os nomes, as diferenças e como explicar o que você quer.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">Guia</span><h3>Qual corte combina com o seu rosto?</h3><p>Formatos de rosto, proporções e o que cada um tende a pedir.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">Estilo</span><h3>A origem do estilo old money</h3><p>Por que a elegância discreta voltou e como ela aparece no cabelo.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">Estilo</span><h3>Old money ou low fade: qual combina com você?</h3><p>Duas estéticas, dois recados diferentes. Veja qual conversa com o seu rosto e a sua rotina.</p><span class="breve">Em breve</span></article></li>
+        <li class="artigo"><article><span class="cat">Método</span><h3>Guia de corte por arquétipo de rosto</h3><p>Lei de compensação, personalidade e posicionamento na prática.</p><span class="breve">Em breve</span></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13 · Visite -->
+  <section class="visite escuro sec" id="visite" aria-labelledby="h-vis">
+    <span class="arco-fio" aria-hidden="true"></span>
+    <div class="wrap visite-grade">
+      <div>
+        <p class="sobre">Visite</p>
+        <h2 id="h-vis" data-rev>Decidir o que a sua imagem diz começa por uma <em>conversa</em>.</h2>
+        <p class="lede" data-rev="2">A Visage recebe você com muito mais atenção. Pelo WhatsApp, a nossa equipe explica serviços, valores e horários, e marca com o profissional que você escolher.</p>
+        <div class="acao">
+          <a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="visite">Fale com a gente</a>
+          <p class="zap-num">WhatsApp <b>(84) 99834-4799</b></p>
+        </div>
+      </div>
+      <div class="info">
+        <div>
+          <h3>Endereço</h3>
+          <address>Portugal Center, loja 16<br>Av. Sen. Salgado Filho, 2190<br>Lagoa Nova, Natal/RN</address>
+          <a class="bt-link" href="https://www.google.com/maps/search/?api=1&amp;query=Visage%20Concept%2C%20Av.%20Sen.%20Salgado%20Filho%2C%202190%2C%20Natal" target="_blank" rel="noopener">Como chegar</a>
+          <div class="mapa" id="mapa" data-src="https://maps.google.com/maps?q=Visage%20Concept%2C%20Av.%20Sen.%20Salgado%20Filho%2C%202190%2C%20Lagoa%20Nova%2C%20Natal%20-%20RN&amp;z=16&amp;output=embed">
+            <div class="mapa-alt">
+              <span class="pino" aria-hidden="true"></span>
+              <p>Portugal Center · Lagoa Nova</p>
+              <a class="bt-link" href="https://www.google.com/maps/search/?api=1&amp;query=Visage%20Concept%2C%20Av.%20Sen.%20Salgado%20Filho%2C%202190%2C%20Natal" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Horário</h3>
+          <dl class="horas">
+            <div><dt>Terça a sexta</dt><dd>10h às 19h</dd></div>
+            <div><dt>Sábado</dt><dd>10h às 17h</dd></div>
+            <div><dt>Segunda</dt><dd>Fechado</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-grade">
+    <a class="marca" href="#inicio" aria-label="Visage Concept, voltar ao início"><span class="v" aria-hidden="true">VIS<i>V</i>GE</span><span class="c" aria-hidden="true">CONCEPT</span></a>
+    <p class="assin">Imagem masculina em um novo conceito.</p>
+    <div class="rodape-links">
+      <a href="https://www.instagram.com/visageconceptt/" target="_blank" rel="noopener">@visageconceptt</a>
+      <button type="button" id="bt-priv">Privacidade</button>
+    </div>
+    <p class="legal">© 2026 Visage Concept</p>
+  </div>
+</footer>
+
+<div class="barra-cel" id="barra-cel"><a class="bt bt-claro" href="#visite" data-zap="geral" data-orig="barra-celular">Entrar em contato</a></div>
+
+<dialog id="priv" aria-labelledby="h-priv">
+  <div class="priv-in">
+    <p class="sobre">Privacidade</p>
+    <h2 id="h-priv">Como cuidamos dos seus dados</h2>
+    <p>Este site não pede cadastro. Quando você toca em um botão de contato, o WhatsApp abre com uma mensagem pronta para a recepção. Nada é enviado sem você confirmar.</p>
+    <p>Usamos ferramentas de medição para entender quais páginas e botões são mais usados. Elas não identificam você pelo nome.</p>
+    <p>Dúvidas sobre os seus dados podem ser enviadas pelo WhatsApp da recepção.</p>
+    <button class="bt bt-escuro" type="button" id="fecha-priv">Fechar</button>
+  </div>
+</dialog>
+
+</div>
+
+<script>
+(() => {
+  const d = document, root = d.documentElement;
+  root.classList.add("js");
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = d) => el.querySelector(s), $$ = (s, el = d) => [...el.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* Mensuração: o dev liga o GTM/pixel; aqui só empurramos o evento, sem dado pessoal. */
+  window.dataLayer = window.dataLayer || [];
+  const track = (event, params = {}) => { try { window.dataLayer.push({ event, ...params }); } catch {} };
+
+  /* WhatsApp da recepção com mensagem pronta e a marca do botão no fim */
+  const ZAP = "5584998344799";
+  const MSG = {
+    geral: (o) => `Olá! Vim pelo site e quero marcar um horário. [site · ${o}]`,
+    pessoa: (o, n) => `Olá! Vim pelo site e quero marcar um horário com o ${n}. [site · ${o}]`,
+  };
+  $$("[data-zap]").forEach((a) => {
+    const o = a.dataset.orig || "site";
+    const msg = a.dataset.zap === "pessoa" ? MSG.pessoa(o, a.dataset.nome) : MSG.geral(o);
+    a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(msg);
+    a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => track("contato_whatsapp", { origem: o }));
+  });
+
+  /* Abertura de cinema: a marca entra (CSS) e respira; depois as cortinas se abrem, a cena surge e o texto entra.
+     Tocar na abertura antecipa tudo. Com "reduzir movimento", a página já abre pronta. */
+  const intro = $("#intro");
+  const T = { abre: 2500, texto: 3300, fim: 4800 };
+  let cenaLiberada = false, liberaCena = () => {};
+  const heroPronto = () => root.classList.add("hero-pronto");
+  if (!intro || reduz) {
+    if (intro) intro.remove();
+    root.classList.add("cena"); heroPronto(); cenaLiberada = true;
+  } else {
+    const abre = (rapido) => {
+      if (rapido) intro.classList.add("rapido");
+      intro.classList.add("abre");
+      root.classList.add("cena");
+      if (!cenaLiberada) { cenaLiberada = true; liberaCena(); }
+    };
+    const timers = [setTimeout(() => abre(false), T.abre), setTimeout(heroPronto, T.texto), setTimeout(() => intro.remove(), T.fim)];
+    intro.addEventListener("click", () => {
+      timers.forEach(clearTimeout);
+      abre(true);
+      setTimeout(heroPronto, 450);
+      setTimeout(() => intro.remove(), 1000);
+    }, { once: true });
+  }
+
+  /* Menu do celular */
+  const btMenu = $("#bt-menu"), menu = $("#menu-cel");
+  const fechaMenu = () => { root.classList.remove("menu-aberto"); btMenu.setAttribute("aria-expanded", "false"); };
+  btMenu.addEventListener("click", () => {
+    const ab = root.classList.toggle("menu-aberto");
+    btMenu.setAttribute("aria-expanded", String(ab));
+  });
+  $$("a", menu).forEach((a) => a.addEventListener("click", fechaMenu));
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape") fechaMenu(); });
+
+  /* Vídeo da abertura: vertical no celular, horizontal no desktop. Até tocar, aparece o primeiro quadro (fundo da seção). */
+  const vid = $("#hero-video");
+  if (vid) {
+    const mqDesk = matchMedia("(min-width:1024px)");
+    let fonteVideo = "", viaBlob = false;
+    /* o vídeo começa quando as cortinas se abrem, para a cena surgir do início */
+    const tocaVideo = () => { if (reduz || !cenaLiberada) return; const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+    liberaCena = tocaVideo;
+    /* alguns servidores não entregam o vídeo em partes; nesse caso ele é baixado inteiro e tocado da memória */
+    const tentaBlob = async () => {
+      if (viaBlob || !fonteVideo) return; viaBlob = true;
+      try { const r = await fetch(fonteVideo); if (!r.ok) return; vid.src = URL.createObjectURL(await r.blob()); tocaVideo(); } catch (e) {}
+    };
+    const poeVideo = () => {
+      const s = mqDesk.matches ? vid.dataset.desk : vid.dataset.cel;
+      if (!s || s === fonteVideo) return;
+      fonteVideo = s; viaBlob = false; vid.classList.remove("on");
+      vid.src = s; tocaVideo();
+      setTimeout(() => { if (!vid.classList.contains("on") && vid.readyState === 0 && !reduz) tentaBlob(); }, 6000);
+    };
+    vid.muted = true;
+    vid.addEventListener("playing", () => vid.classList.add("on"));
+    vid.addEventListener("error", tentaBlob);
+    if (mqDesk.addEventListener) mqDesk.addEventListener("change", poeVideo); else mqDesk.addListener(poeVideo);
+    poeVideo();
+    /* pausa quando a abertura sai da tela */
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tocaVideo(); else vid.pause(); }), { threshold: .02 }).observe($("#inicio"));
+  }
+
+  /* Frase da consciência: as palavras acendem conforme a rolagem */
+  const frase = $("#frase");
+  const palavras = frase.textContent.trim().split(/\s+/);
+  frase.innerHTML = palavras.map((w) => `<span class="w${/comunicando|fala\./.test(w) ? " dest" : ""}">${w}</span>`).join(" ");
+  const ws = $$(".w", frase); let acesas = -1;
+
+  /* Revelações e estados ao entrar na tela */
+  const marcaIn = (el) => el.classList.add("in");
+  const alvosIn = $$("[data-rev], .consc, .cine, .rosto-foto, .hist-foto, .aval, .comparar");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { marcaIn(e.target); io.unobserve(e.target); if (e.target.classList.contains("aval")) conta(); if (e.target.id === "comparar") demo(); }
+    }), { threshold: .18, rootMargin: "0px 0px -6% 0px" });
+    alvosIn.forEach((el) => io.observe(el));
+  } else alvosIn.forEach(marcaIn);
+
+  /* Nota 5,0: contagem rápida ao aparecer */
+  let contou = false;
+  function conta() {
+    if (contou || reduz) return; contou = true;
+    const el = $("#nota"), t0 = performance.now(), dur = 1300;
+    const passo = (t) => { const p = clamp((t - t0) / dur, 0, 1); const v = (5 * (1 - Math.pow(1 - p, 3))).toFixed(1).replace(".", ",");
+      el.textContent = v; if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+
+  /* Visage Experience: no desktop a seção fica fixa e a rolagem troca foto, texto e índice juntos; no celular, cartões com barra de progresso */
+  const trilho = $("#trilho"), passos = $$(".passo", trilho), midias = $$(".exp-midia img"), atual = $("#exp-atual"), prog = $("#prog");
+  const indice = $$(".exp-indice button"), expPin = $("#exp-pin");
+  let expAtivo = 0, expPinado = false;
+  const ativa = (i) => {
+    expAtivo = i;
+    passos.forEach((p, k) => p.classList.toggle("ativo", k === i));
+    midias.forEach((m, k) => m.classList.toggle("on", k === i));
+    indice.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    atual.textContent = String(i + 1).padStart(2, "0");
+  };
+  if ("IntersectionObserver" in window) {
+    const ioP = new IntersectionObserver((es) => es.forEach((e) => { if (!expPinado && e.isIntersecting) ativa(+e.target.dataset.i); }), { rootMargin: "-46% 0px -46% 0px" });
+    passos.forEach((p) => ioP.observe(p));
+  }
+  indice.forEach((b, k) => b.addEventListener("click", () => {
+    if (!expPinado) { ativa(k); return; }
+    const inicio = expPin.getBoundingClientRect().top + scrollY, curso = expPin.offsetHeight - innerHeight;
+    scrollTo({ top: inicio + curso * (k + .5) / passos.length, behavior: reduz ? "auto" : "smooth" });
+  }));
+  trilho.addEventListener("scroll", () => {
+    const max = trilho.scrollWidth - trilho.clientWidth; if (max <= 0) return;
+    prog.style.width = (20 + 80 * (trilho.scrollLeft / max)) + "%";
+  }, { passive: true });
+
+  /* Antes e depois */
+  const AD = [
+    { antes: "img/ad-imagem-antes.webp", depois: "img/ad-imagem-depois.webp",
+      altA: "Antes: cliente de cabelo cheio, com a franja caída sobre a testa.",
+      altD: "Depois: o mesmo cliente com o corte finalizado, o cabelo penteado para o lado e a barba alinhada.",
+      a: "Um corte escolhido pela foto de outra pessoa, que não conversa com o seu rosto.", d: "Proporções equilibradas e um visual que trabalha a seu favor, todos os dias." },
+    { antes: "img/ad-seguranca-antes.webp", depois: "img/ad-seguranca-depois.webp",
+      altA: "Antes: cliente de perfil, com o cabelo comprido e ondulado.",
+      altD: "Depois: o mesmo cliente de perfil, com o cabelo curto e penteado para trás.",
+      a: "Entrar numa reunião ainda pensando no cabelo, conferindo o reflexo em cada vidro.", d: "Entrar com a imagem resolvida e a atenção inteira no que você vai dizer." },
+    { antes: "img/ad-confianca-antes.webp", depois: "img/ad-confianca-depois.webp",
+      altA: "Antes: cliente de perfil, com o cabelo comprido penteado para trás e a barba cheia.",
+      altD: "Depois: o mesmo cliente de perfil, com as laterais curtas, volume em cima e a barba aparada.",
+      a: "Olhar no espelho e achar que está bom, sem saber dizer o que falta.", d: "Olhar no espelho e se reconhecer: um visual que combina com quem você é e com onde quer chegar." },
+  ];
+  const cmp = $("#comparar"), rng = $("#ad-range"), adA = $("#ad-antes"), adD = $("#ad-depois"), txA = $("#ad-a"), txD = $("#ad-d");
+  let tocou = false;
+  const poe = (v) => { cmp.style.setProperty("--p", clamp(v, 0, 100) + "%"); rng.value = Math.round(clamp(v, 0, 100)); };
+  rng.addEventListener("input", () => { tocou = true; poe(+rng.value); });
+  const pelaPosicao = (x) => { const r = cmp.getBoundingClientRect(); poe(((x - r.left) / r.width) * 100); };
+  let arrasta = false;
+  cmp.addEventListener("pointerdown", (e) => { if (e.target === rng) return; arrasta = true; tocou = true; pelaPosicao(e.clientX); });
+  addEventListener("pointermove", (e) => { if (arrasta) pelaPosicao(e.clientX); }, { passive: true });
+  addEventListener("pointerup", () => { arrasta = false; });
+  $$(".aba").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.aba, it = AD[i];
+    $$(".aba").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    cmp.classList.add("troca");
+    setTimeout(() => { adA.src = it.antes; adD.src = it.depois; adA.alt = it.altA; adD.alt = it.altD; txA.textContent = it.a; txD.textContent = it.d; poe(50); cmp.classList.remove("troca"); }, 260);
+  }));
+  /* fotos das outras abas já ficam carregadas quando a seção aparece */
+  let preCarregou = false;
+  const preCarrega = () => { if (preCarregou) return; preCarregou = true; AD.forEach((it) => [it.antes, it.depois].forEach((u) => { const im = new Image(); im.src = u; })); };
+  function demo() {
+    preCarrega();
+    if (reduz || tocou) return;
+    const kf = [[0, 50], [900, 84], [1900, 22], [2700, 50]], t0 = performance.now();
+    const passo = (t) => {
+      if (tocou) return; const e = t - t0; let v = 50;
+      for (let k = 1; k < kf.length; k++) { if (e <= kf[k][0]) { const [ta, va] = kf[k - 1], [tb, vb] = kf[k]; const p = (e - ta) / (tb - ta); const s = p * p * (3 - 2 * p); v = va + (vb - va) * s; break; } }
+      poe(v); if (e < kf[kf.length - 1][0]) requestAnimationFrame(passo);
+    };
+    setTimeout(() => requestAnimationFrame(passo), 400);
+  }
+
+  /* Carta: foto que acompanha o cursor nos serviços que têm imagem (só com mouse) */
+  const cardapio = $("#cardapio"), prev = $("#carta-prev");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".item[data-img]", cardapio).forEach((it) => {
+      it.addEventListener("mouseenter", () => { prev.src = it.dataset.img; prev.classList.add("on"); });
+      it.addEventListener("mouseleave", () => prev.classList.remove("on"));
+    });
+    cardapio.addEventListener("mousemove", (e) => {
+      const r = cardapio.getBoundingClientRect();
+      prev.style.left = (e.clientX - r.left + 150) + "px"; prev.style.top = (e.clientY - r.top) + "px";
+    });
+  }
+
+  /* Mapa do Google: carrega perto da tela; se a página bloquear o quadro, fica o cartão com o link */
+  const mapa = $("#mapa");
+  if (mapa) {
+    let bloq = false;
+    d.addEventListener("securitypolicyviolation", (e) => {
+      if (/frame|child/.test(e.effectiveDirective || e.violatedDirective || "")) { bloq = true; const f = $("iframe", mapa); if (f) f.remove(); mapa.classList.remove("ok"); }
+    });
+    const carregaMapa = () => {
+      const f = d.createElement("iframe");
+      f.title = "Mapa: Visage Concept, Portugal Center, Lagoa Nova, Natal";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.addEventListener("load", () => setTimeout(() => { if (!bloq && f.isConnected) mapa.classList.add("ok"); }, 500));
+      f.src = mapa.dataset.src;
+      mapa.append(f);
+    };
+    if ("IntersectionObserver" in window) {
+      const ioM = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ioM.disconnect(); carregaMapa(); } }, { rootMargin: "800px 0px" });
+      ioM.observe(mapa);
+    } else carregaMapa();
+  }
+
+  /* Avaliações: duplica o trilho para o letreiro rodar sem emenda */
+  const mq = $("#marquee-trilho");
+  if (!reduz) $$("blockquote", mq).forEach((b) => { const c = b.cloneNode(true); c.setAttribute("aria-hidden", "true"); mq.append(c); });
+  else { $("#marquee").style.overflowX = "auto"; }
+
+  /* Rolagem: abertura, frase, quebra cinematográfica, fita da casa e topo */
+  const topo = $("#topo"), hero = $("#inicio"), heroM = $("#hero-midia"), heroT = $("#hero-txt"), barra = $("#barra-cel");
+  const cine = $("#cine"), cineImg = $("#cine-img"), visite = $("#visite");
+  const pin = $("#casa-pin"), fita = $("#fita");
+  const escuros = $$(".hero, .escuro, .cine");
+  let vh = innerHeight, sobra = 0, pinado = false, pede = false;
+  function mede() {
+    vh = innerHeight;
+    pinado = innerWidth >= 1024 && !reduz;
+    pin.classList.toggle("pinado", pinado);
+    if (pinado) { fita.style.transform = ""; sobra = Math.max(0, fita.scrollWidth - innerWidth); pin.style.height = (vh + sobra) + "px"; }
+    else { pin.style.height = ""; fita.style.transform = ""; sobra = 0; }
+    /* Visage Experience: cada momento ocupa 46% da altura da tela de rolagem */
+    expPinado = innerWidth >= 1024 && !reduz;
+    expPin.classList.toggle("pinado", expPinado);
+    expPin.style.height = expPinado ? (vh + Math.round(vh * .46) * passos.length) + "px" : "";
+    quadro();
+  }
+  function quadro() {
+    pede = false;
+    const y = scrollY, hH = hero.offsetHeight;
+    root.classList.toggle("solido", y > hH - 90);
+    /* o topo acompanha o tom da faixa que passa por baixo dele */
+    let escuro = false;
+    for (const s of escuros) { const r = s.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) { escuro = true; break; } }
+    root.classList.toggle("topo-escuro", escuro);
+    const rv = visite.getBoundingClientRect();
+    barra.classList.toggle("vis", y > hH * .7 && rv.top > vh * .55);
+    if (expPinado) {
+      const re = expPin.getBoundingClientRect();
+      const pe = clamp(-re.top / Math.max(1, expPin.offsetHeight - vh), 0, .9999);
+      const i = Math.floor(pe * passos.length);
+      if (i !== expAtivo) ativa(i);
+    }
+    if (!reduz) {
+      const p = clamp(y / hH, 0, 1);
+      heroM.style.transform = `scale(${1 + p * .1})`;
+      heroT.style.transform = `translateY(${p * -70}px)`; heroT.style.opacity = String(1 - p * 1.25);
+      const rc = cine.getBoundingClientRect();
+      if (rc.bottom > 0 && rc.top < vh) { const q = clamp((vh - rc.top) / (vh + rc.height), 0, 1); cineImg.style.transform = `scale(${1.16 - q * .16})`; }
+      const rf = frase.getBoundingClientRect();
+      const w = clamp((vh * .88 - rf.top) / (rf.height + vh * .38), 0, 1), n = Math.round(w * ws.length);
+      if (n !== acesas) { acesas = n; ws.forEach((s, k) => s.classList.toggle("on", k < n)); }
+      if (pinado) { const rp = pin.getBoundingClientRect(); const pr = clamp(-rp.top / Math.max(1, pin.offsetHeight - vh), 0, 1); fita.style.transform = `translate3d(${-pr * sobra}px,0,0)`; }
+    }
+  }
+  addEventListener("scroll", () => { if (!pede) { pede = true; requestAnimationFrame(quadro); } }, { passive: true });
+  addEventListener("resize", () => requestAnimationFrame(mede));
+  addEventListener("load", mede);
+  mede();
+
+  /* Privacidade */
+  const priv = $("#priv");
+  $("#bt-priv").addEventListener("click", () => priv.showModal());
+  $("#fecha-priv").addEventListener("click", () => priv.close());
+  priv.addEventListener("click", (e) => { if (e.target === priv) priv.close(); });
+})();
+</script>
+
+</body>
+</html>
