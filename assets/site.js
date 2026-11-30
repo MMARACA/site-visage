@@ -1,9 +1,8 @@
 /* Visage Concept: código comum a todas as páginas (início, blog, páginas de serviço e 404).
    1. WhatsApp: monta o link dos botões [data-zap] e conta o clique (dataLayer, ClickMetrics e Google Ads);
       "Como chegar" ([data-rota]) também conta no ClickMetrics e no Google Ads.
-   2. Aviso de cookies (LGPD): Aceitar, Recusar e Personalizar; a escolha fica no navegador
-      e é repassada ao pixel do ClickMetrics, que só mede depois do aceite, e ao Google Ads,
-      que só é carregado depois do aceite de marketing.
+   2. Aviso de cookies (LGPD): só o botão Aceitar (decisão do Maraca em 30/11/2026). O aceite fica no
+      navegador e libera o pixel do ClickMetrics e o Google Ads; sem o aceite, nada é medido.
    3. Menu do celular, janela de privacidade e barra fixa "Entrar em contato" nas páginas internas.
    O número do WhatsApp fica na constante ZAP, logo abaixo. */
 (() => {
@@ -25,7 +24,8 @@
   const le = () => {
     try {
       const c = JSON.parse(localStorage.getItem(CHAVE) || "null");
-      if (c && c.v === 1 && Date.now() - Date.parse(c.em) < VALIDADE) return c;
+      /* só vale o aceite completo: quem recusou no aviso antigo (até 30/11/2026) vê o aviso de novo */
+      if (c && c.v === 1 && c.analytics && c.marketing && Date.now() - Date.parse(c.em) < VALIDADE) return c;
     } catch (e) {}
     return null;
   };
@@ -88,23 +88,14 @@
   opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.1,1),bottom .5s cubic-bezier(.2,.7,.1,1)}
 .cks.on{opacity:1;transform:none}
 .cks-in{display:grid;gap:8px;padding:14px 16px 16px;max-height:min(78vh,640px);overflow:auto}
-.cks-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cks-t{margin:0;font:500 11px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:var(--cobre-luz,#D6A57C)}
 .cks-d{margin:0;font-size:14px;line-height:1.5;color:var(--claro-2,rgba(243,238,231,.75))}
 .cks-mais{background:none;border:0;padding:0;font:inherit;color:var(--claro,#F3EEE7);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.cks-pref{display:grid;gap:10px;border-top:1px solid var(--fio-claro,rgba(243,238,231,.16));padding-top:12px}
-.cks-op{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;cursor:pointer;color:var(--claro-2,rgba(243,238,231,.75));font-size:14px;line-height:1.45}
-.cks-op input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--cobre-luz,#D6A57C);cursor:pointer}
-.cks-op b{display:block;font-weight:500;color:var(--claro,#F3EEE7);font-size:14.5px}
 .cks-acoes{display:flex;gap:10px;margin-top:2px}
 .cks .bt{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:46px;padding:8px 16px;border:1px solid;border-radius:0;cursor:pointer;
   font:500 11.5px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
 .cks .bt-claro{background:var(--claro,#F3EEE7);color:var(--noite,#13100D);border-color:var(--claro,#F3EEE7)}
 .cks .bt-claro:hover{background:var(--cobre-luz,#D6A57C);border-color:var(--cobre-luz,#D6A57C)}
-.cks .bt-linha{background:transparent;color:var(--claro,#F3EEE7);border-color:rgba(243,238,231,.55)}
-.cks .bt-linha:hover{background:var(--claro,#F3EEE7);color:var(--noite,#13100D);border-color:var(--claro,#F3EEE7)}
-.cks-link{flex:none;min-height:32px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--claro,#F3EEE7);
-  font:500 10.5px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.22em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
 .cks :focus-visible{outline:2px solid var(--cobre-luz,#D6A57C);outline-offset:3px}
 @media (min-width:760px){
   .cks{right:auto;width:440px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
@@ -112,7 +103,7 @@
 }
 @media (prefers-reduced-motion:reduce){.cks{transition:none}}`;
 
-  let aviso = null, voltaFoco = null;
+  let aviso = null;
   const montaAviso = () => {
     if (aviso) return aviso;
     const st = d.createElement("style"); st.textContent = CSS; d.head.append(st);
@@ -120,46 +111,19 @@
     aviso.className = "cks"; aviso.id = "cks"; aviso.hidden = true;
     aviso.setAttribute("aria-labelledby", "cks-t");
     aviso.innerHTML = `<div class="cks-in">
-  <div class="cks-cab">
-    <p class="cks-t" id="cks-t">Cookies e medição</p>
-    <button type="button" class="cks-link" data-cks="personalizar" aria-expanded="false" aria-controls="cks-pref">Personalizar</button>
-  </div>
+  <p class="cks-t" id="cks-t">Cookies e medição</p>
   <p class="cks-d">Com a sua permissão, medimos as visitas para saber quais páginas e botões são mais usados.</p>
   <p class="cks-d"><button type="button" class="cks-mais" data-priv>Como cuidamos dos dados</button></p>
-  <div class="cks-pref" id="cks-pref" hidden>
-    <label class="cks-op"><input type="checkbox" id="cks-an"><span><b>Medição de visitas</b>Páginas vistas, botões tocados e de onde veio a visita, sem identificar você pelo nome.</span></label>
-    <label class="cks-op"><input type="checkbox" id="cks-mk"><span><b>Marketing</b>Liga a visita ao anúncio que trouxe você até aqui. Só funciona junto com a medição.</span></label>
-  </div>
   <div class="cks-acoes">
     <button type="button" class="bt bt-claro" data-cks="aceitar">Aceitar</button>
-    <button type="button" class="bt bt-claro" data-cks="salvar" hidden>Salvar escolha</button>
-    <button type="button" class="bt bt-linha" data-cks="recusar">Recusar</button>
   </div>
 </div>`;
     d.body.prepend(aviso);
-    const pref = $("#cks-pref", aviso), an = $("#cks-an", aviso), mk = $("#cks-mk", aviso);
-    const btPers = $('[data-cks="personalizar"]', aviso), btSalvar = $('[data-cks="salvar"]', aviso), btAceitar = $('[data-cks="aceitar"]', aviso);
-    aviso.abrePref = () => {
-      an.checked = !!(escolha && escolha.analytics); mk.checked = !!(escolha && escolha.marketing);
-      pref.hidden = false; btPers.hidden = true; btPers.setAttribute("aria-expanded", "true"); btSalvar.hidden = false; btAceitar.hidden = true;
-    };
-    const fecha = () => {
+    $('[data-cks="aceitar"]', aviso).addEventListener("click", () => {
+      decide(true, true);
       aviso.classList.remove("on");
       setTimeout(() => { aviso.hidden = true; }, reduz ? 0 : 450);
-      const alvo = voltaFoco; voltaFoco = null;
-      if (alvo && alvo.isConnected) alvo.focus();
-    };
-    aviso.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-cks]"); if (!b) return;
-      const acao = b.dataset.cks;
-      if (acao === "personalizar") { aviso.abrePref(); an.focus(); return; }
-      if (acao === "aceitar") decide(true, true);
-      else if (acao === "recusar") decide(false, false);
-      else if (acao === "salvar") decide(an.checked, mk.checked);
-      fecha();
     });
-    /* Esc fecha sem mudar nada, só quando a pessoa já tinha escolhido antes */
-    aviso.addEventListener("keydown", (e) => { if (e.key === "Escape" && escolha) { e.stopPropagation(); fecha(); } });
     /* no celular, o aviso sobe junto com a barra "Entrar em contato" para não cobri-la */
     const barra = $("#barra-cel");
     if (barra && "MutationObserver" in window) {
@@ -173,24 +137,17 @@
     }
     return aviso;
   };
-  const mostraAviso = (comPref) => {
+  const mostraAviso = () => {
     const a = montaAviso();
-    if (comPref) a.abrePref();
     a.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add("on")));
   };
-  /* "Preferências de cookies" no rodapé (e na janela de privacidade) reabre o aviso com as opções */
-  $$("[data-cookies]").forEach((b) => b.addEventListener("click", () => {
-    const p = $("#priv"); if (p && p.open) p.close();
-    voltaFoco = b; mostraAviso(true);
-    setTimeout(() => { const an = $("#cks-an"); if (an) an.focus(); }, 60);
-  }));
   /* primeira visita: no início o aviso espera a abertura de cinema terminar */
   if (!escolha) {
     const intro = $("#intro");
-    if (!intro || reduz || root.classList.contains("hero-pronto")) mostraAviso(false);
+    if (!intro || reduz || root.classList.contains("hero-pronto")) mostraAviso();
     else {
-      const mo = new MutationObserver(() => { if (root.classList.contains("hero-pronto")) { mo.disconnect(); setTimeout(() => mostraAviso(false), 900); } });
+      const mo = new MutationObserver(() => { if (root.classList.contains("hero-pronto")) { mo.disconnect(); setTimeout(() => mostraAviso(), 900); } });
       mo.observe(root, { attributes: true, attributeFilter: ["class"] });
     }
   }

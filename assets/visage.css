@@ -109,6 +109,13 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
 .capa .acoes .bt{width:100%}
 .preco-chip{font:500 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--claro);border:1px solid var(--fio-claro);padding:10px 14px}
 .preco-chip b{font-weight:500;color:var(--cobre-luz)}
+/* capa com foto (textos do blog): a foto entra num arco, como as aberturas da fachada, e assenta na borda da capa */
+.capa.com-foto{padding-bottom:0}
+.capa.com-foto .capa-in{gap:clamp(30px,7vw,44px);justify-items:stretch}
+.capa-txt{display:grid;gap:18px;justify-items:start;min-width:0}
+.capa-foto{position:relative;margin:0 auto;width:100%;max-width:460px}
+.capa-foto::before{content:"";position:absolute;inset:-12px -12px 0;border:1px solid var(--fio-claro);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.capa-foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0;background:var(--noite-2)}
 
 /* trilha de navegação */
 .trilha ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--claro-2)}
@@ -144,6 +151,13 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
 .prosa code{font:400 .9em/1 ui-monospace,Consolas,monospace;background:var(--linho);padding:.1em .35em}
 .prosa hr{border:0;height:1px;background:var(--fio-forte);margin:2.4em 0}
 .prosa img{margin-top:1.6em}
+.prosa .foto-texto{margin:2.2em 0 0}
+.prosa .foto-texto img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0;background:var(--linho)}
+.prosa .foto-texto.retrato{max-width:440px}
+.prosa .foto-texto.retrato img{aspect-ratio:4/5}
+.prosa .foto-texto figcaption{display:flex;gap:12px;margin-top:12px;font:400 14px/1.5 var(--sans);letter-spacing:.02em;color:var(--tinta-2)}
+.prosa .foto-texto figcaption::before{content:"";flex:none;width:22px;height:1px;margin-top:.75em;background:var(--cobre)}
+.prosa .foto-texto+p{margin-top:1.8em}
 .tabela{overflow-x:auto;margin-top:1.4em;border-top:1px solid var(--fio-forte);-webkit-overflow-scrolling:touch}
 .tabela table{border-collapse:collapse;width:100%;min-width:460px;font-size:15.5px;line-height:1.45;font-variant-numeric:tabular-nums}
 .tabela th,.tabela td{padding:12px 14px 12px 0;border-bottom:1px solid var(--fio);text-align:left;vertical-align:top}
@@ -178,6 +192,12 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
 .artigo:hover h3 a{color:var(--cobre)}
 .artigo p{color:var(--tinta-2);font-size:16px;max-width:52ch}
 .breve{font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-2);border:1px solid var(--fio-forte);padding:6px 9px;justify-self:start;margin-top:4px}
+/* cartão com miniatura da capa (Diário e páginas de grupo) */
+.artigo .mini{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0;background:var(--linho)}
+.artigo.com-foto article{grid-template-columns:92px minmax(0,1fr);column-gap:18px;align-items:start}
+.artigo.com-foto .mini{grid-column:1;grid-row:1/span 2}
+.artigo.com-foto .cat,.artigo.com-foto h3{grid-column:2}
+.artigo.com-foto article>p,.artigo.com-foto article>.breve{grid-column:1/-1}
 .relacionados{background:var(--linho)}
 .relacionados h2,.grupo-lista h2{font-size:clamp(34px,8vw,56px);line-height:1.04}
 .pilar{margin-top:18px;font-size:16px;color:var(--tinta-2)}
@@ -249,6 +269,13 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
   .capa .arco-fio{right:5vw;top:14%;width:min(32vw,500px)}
   .capa .leds i{top:-10%;height:120%;opacity:.22}
   .capa .leds i:nth-child(1){right:12%}.capa .leds i:nth-child(2){right:7.5%}.capa .leds i:nth-child(3){right:3%}
+  .capa.com-foto .capa-in{grid-template-columns:minmax(0,1fr) minmax(320px,440px);column-gap:clamp(48px,6vw,96px);align-items:end}
+  .capa.com-foto .capa-txt{padding-bottom:clamp(56px,6vw,96px)}
+  .capa.com-foto h1{font-size:clamp(44px,5.2vw,72px)}
+  .capa-foto{max-width:none;margin:0}
+  .artigo.com-foto article{grid-template-columns:128px minmax(0,1fr);column-gap:28px}
+  .artigo.com-foto .mini{grid-row:1/span 4}
+  .artigo.com-foto article>p,.artigo.com-foto article>.breve{grid-column:2}
   .post-grade.com-sumario{grid-template-columns:260px minmax(0,1fr);column-gap:72px;align-items:start}
   .post-grade.com-sumario .sumario{position:sticky;top:calc(var(--topo) + 32px)}
   .servico-grade{grid-template-columns:minmax(0,1fr) 380px;column-gap:80px;align-items:start}

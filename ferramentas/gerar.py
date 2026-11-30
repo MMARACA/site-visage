@@ -10,7 +10,10 @@ Opções:
 
 Entrada: <conteudo>/posts/*.md e <conteudo>/paginas/*.md, Markdown com frontmatter (modelo em README.md).
 Saída, dentro do site:
-    blog/<slug>/index.html          um por texto, com capa.jpg para redes sociais (se o Pillow estiver instalado)
+    blog/<slug>/index.html          um por texto, com capa.jpg para redes sociais (recorte da foto de capa ou, sem
+                                    foto, capa tipográfica se o Pillow estiver instalado)
+Fotos do blog: ferramentas/fotos-blog.json liga cada texto à foto de capa e às fotos do meio do texto; as versões
+otimizadas ficam em img/blog/ e saem do ferramentas/fotos_blog.py (rodar antes deste).
     blog/index.html                 Diário: textos por grupo e por data
     blog/<grupo>/index.html         página do grupo, quando o grupo tem 3 textos ou mais
     blog/feed.xml                   RSS
@@ -516,7 +519,19 @@ def trilha_ld(passos, url_atual):
         for k, (nome, url) in enumerate(passos)]}
 
 
-def capa_html(passos, sobre, h1, depois=""):
+def capa_html(passos, sobre, h1, depois="", foto=""):
+    if foto:   # capa com foto: o texto à esquerda e a foto num arco, como as aberturas da fachada
+        return f"""<header class="capa escuro com-foto">
+  <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap capa-in">
+    <div class="capa-txt">
+    {trilha_html(passos)}
+    <p class="sobre">{esc(sobre)}</p>
+    <h1>{h1}</h1>
+{depois}    </div>
+    {foto}
+  </div>
+</header>"""
     return f"""<header class="capa escuro">
   <span class="arco-fio" aria-hidden="true"></span>
   <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -528,10 +543,100 @@ def capa_html(passos, sobre, h1, depois=""):
 </header>"""
 
 
-def cartao_texto(p, mostrar_grupo=True):
+def cartao_texto(p, mostrar_grupo=True, fotos=None):
+    """Cartão de um texto. Com `fotos` (as fotos do blog), ganha a miniatura da capa; sem, fica como no início."""
     cat = f'<span class="cat">{esc(p["cluster"])}</span>' if mostrar_grupo else ""
-    return (f'        <li class="artigo"><article>{cat}<h3><a href="/blog/{p["slug"]}/">{esc(p["h1"])}</a></h3>'
+    mini = fotos.miniatura(p["slug"]) if fotos else ""
+    classe = "artigo com-foto" if mini else "artigo"
+    return (f'        <li class="{classe}"><article>{mini}{cat}<h3><a href="/blog/{p["slug"]}/">{esc(p["h1"])}</a></h3>'
             f'<p>{esc(p["descricao"])}</p><span class="breve">{p["minutos"]} min de leitura</span></article></li>')
+
+
+# ───────────────────────── fotos do blog (ferramentas/fotos-blog.json + img/blog/, feitos pelo fotos_blog.py) ─────────────────────────
+class FotosBlog:
+    """Vínculo post → fotos. Foto que falta em img/blog/ vira aviso e o post segue sem ela (capa tipográfica)."""
+    RECORTES = {"capa": (4 / 5, (360, 640, 800, 1080)), "texto": (3 / 2, (640, 1080, 1360))}
+    SIZES_CAPA = "(min-width:1024px) 440px, (min-width:560px) 460px, calc(100vw - 40px)"
+    SIZES_TEXTO = "(min-width:760px) 714px, calc(100vw - 40px)"    # .prosa: 68ch, 714px na tela grande
+    SIZES_RETRATO = "(min-width:520px) 440px, calc(100vw - 40px)"
+    SIZES_MINI = "(min-width:1024px) 128px, 92px"
+
+    def __init__(self, site, arq):
+        self.site, self.fotos, self.posts = site, {}, {}
+        if os.path.isfile(arq):
+            cfg = json.load(open(arq, encoding="utf-8"))
+            self.fotos, self.posts = cfg.get("fotos", {}), cfg.get("posts", {})
+
+    def _existe(self, nome, tipo, onde):
+        if nome not in self.fotos:
+            aviso(onde, f"foto {nome!r} não está em ferramentas/fotos-blog.json"); return False
+        if not self.fotos[nome].get("alt", "").strip():
+            aviso(onde, f"foto {nome!r} sem texto alternativo (alt); ficou de fora"); return False
+        falta = [w for w in self.RECORTES[tipo][1] if not os.path.isfile(os.path.join(self.site, "img", "blog", f"{nome}-{tipo}-{w}.webp"))]
+        if falta:
+            aviso(onde, f"foto {nome!r} sem as versões {tipo} {falta} em img/blog/ (rode ferramentas/fotos_blog.py); ficou de fora")
+            return False
+        return True
+
+    def capa(self, slug):
+        nome = self.posts.get(slug, {}).get("capa")
+        return nome if nome and self._existe(nome, "capa", slug) else None
+
+    def img(self, nome, tipo, sizes, largura, extra):
+        prop, larguras = self.RECORTES[tipo]
+        srcset = ", ".join(f"/img/blog/{nome}-{tipo}-{w}.webp {w}w" for w in larguras)
+        return (f'<img src="/img/blog/{nome}-{tipo}-{largura}.webp" srcset="{srcset}" sizes="{sizes}" '
+                f'width="{largura}" height="{round(largura / prop)}" alt="{esc(self.fotos[nome]["alt"])}"{extra}>')
+
+    def figura_capa(self, nome):
+        return '<figure class="capa-foto">' + self.img(nome, "capa", self.SIZES_CAPA, 1080, ' fetchpriority="high"') + "</figure>"
+
+    def preload_capa(self, nome):
+        srcset = ", ".join(f"/img/blog/{nome}-capa-{w}.webp {w}w" for w in self.RECORTES["capa"][1])
+        return (f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset}" '
+                f'imagesizes="{self.SIZES_CAPA}" fetchpriority="high">\n')
+
+    def miniatura(self, slug):
+        nome = self.capa(slug)
+        if not nome:
+            return ""
+        prop, _ = self.RECORTES["capa"]
+        srcset = f"/img/blog/{nome}-capa-360.webp 360w, /img/blog/{nome}-capa-640.webp 640w"
+        return (f'<img class="mini" src="/img/blog/{nome}-capa-360.webp" srcset="{srcset}" sizes="{self.SIZES_MINI}" '
+                f'width="360" height="{round(360 / prop)}" alt="{esc(self.fotos[nome]["alt"])}" loading="lazy" decoding="async">')
+
+    def no_texto(self, slug, corpo_html, arq):
+        """Põe as fotos do texto no fim da seção pedida (antes do subtítulo H2 seguinte)."""
+        h2 = [m.start() for m in re.finditer(r"<h2 id=", corpo_html)]
+        figuras = []
+        for k, t in enumerate(self.posts.get(slug, {}).get("texto", [])):
+            nome, secao = t.get("foto"), t.get("secao", 2)
+            retrato = t.get("formato") == "retrato"   # foto de pessoa: recorte 4:5, mais estreita que o texto
+            tipo, sizes, classe = ("capa", self.SIZES_RETRATO, "foto-texto retrato") if retrato else ("texto", self.SIZES_TEXTO, "foto-texto")
+            if not nome or not self._existe(nome, tipo, arq):
+                continue
+            if not isinstance(secao, int) or not 1 <= secao < len(h2):
+                aviso(arq, f"foto {nome!r}: seção {secao!r} não existe (o texto tem {len(h2)} subtítulos); foi para o fim da seção 2")
+                secao = min(2, max(len(h2) - 1, 0))
+            leg = f'<figcaption>{esc(t["legenda"])}</figcaption>' if t.get("legenda") else ""
+            fig = (f'<figure class="{classe}">' + self.img(nome, tipo, sizes, 1080, ' loading="lazy" decoding="async"')
+                   + leg + "</figure>")
+            figuras.append((h2[secao] if secao < len(h2) else len(corpo_html), k, fig))
+        for pos, _, fig in sorted(figuras, reverse=True):
+            corpo_html = corpo_html[:pos] + fig + "\n" + corpo_html[pos:]
+        return corpo_html, len(figuras)
+
+    def social(self, nome, destino):
+        """Copia o recorte 16:9 da foto de capa para blog/<slug>/capa.jpg (a imagem das redes sociais)."""
+        orig = os.path.join(self.site, "img", "blog", f"{nome}-social.jpg")
+        if not os.path.isfile(orig):
+            return False
+        novo = open(orig, "rb").read()
+        if not os.path.isfile(destino) or open(destino, "rb").read() != novo:
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            with open(destino, "wb") as f:
+                f.write(novo)
+        return True
 
 
 # ───────────────────────── capa para redes sociais (opcional: Pillow + fontTools) ─────────────────────────
@@ -634,6 +739,7 @@ def main():
     home = open(home_arq, encoding="utf-8").read()
     lay = Layout(site, home)
     carta = carta_da_home(home)
+    fotos = FotosBlog(site, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fotos-blog.json"))
 
     posts = le_pasta(os.path.join(a.conteudo, "posts"), "post")
     paginas = le_pasta(os.path.join(a.conteudo, "paginas"), "pagina")
@@ -662,6 +768,10 @@ def main():
         confere_corpo(p, carta)
     slugs_posts = {p["slug"] for p in posts}
     slugs_paginas = {p["slug"] for p in paginas}
+    agendados = {p["slug"] for p in futuros}
+    for s in fotos.posts:
+        if s not in slugs_posts and s not in agendados:
+            aviso("fotos-blog.json", f"fotos ligadas a um texto que não existe: {s!r}")
 
     # converte o Markdown (também acha o H1 e os H2 de cada texto)
     for p in posts + paginas:
@@ -703,16 +813,24 @@ def main():
     for p in posts:
         url = f"{DOMINIO}/blog/{p['slug']}/"
         capa_arq = os.path.join(site, "blog", p["slug"], "capa.jpg")
-        if capa_social(site, capa_arq, p["cluster"], p["h1"]) or os.path.isfile(capa_arq):
+        foto_capa = fotos.capa(p["slug"])
+        og_alt = fotos.fotos[foto_capa]["alt"] if foto_capa else p["imagem_capa_alt"]
+        if foto_capa and fotos.social(foto_capa, capa_arq):       # recorte da foto de capa
             og = (url + "capa.jpg", 1200, 675)
+        elif capa_social(site, capa_arq, p["cluster"], p["h1"]) or os.path.isfile(capa_arq):   # capa tipográfica
+            og = (url + "capa.jpg", 1200, 675)
+            og_alt = p["imagem_capa_alt"]
         else:
             og = (DOMINIO + "/img/og.jpg", 1200, 630)
+            og_alt = p["imagem_capa_alt"]
         trilha = trilha_post(p)
         meta = [f'<span>Por {esc(p["autor"])}</span>', f'<span><time datetime="{p["pub"].isoformat()}">{data_br(p["pub"])}</time></span>']
         if p["atu"] > p["pub"]:
             meta.append(f'<span>Atualizado em <time datetime="{p["atu"].isoformat()}">{data_br(p["atu"])}</time></span>')
         meta.append(f'<span>{p["minutos"]} min de leitura</span>')
-        capa = capa_html(trilha, p["cluster"], p["h1_html"], f'    <p class="meta">{" ".join(meta)}</p>\n')
+        capa = capa_html(trilha, p["cluster"], p["h1_html"], f'    <p class="meta">{" ".join(meta)}</p>\n',
+                         foto=fotos.figura_capa(foto_capa) if foto_capa else "")
+        texto_html, _ = fotos.no_texto(p["slug"], p["html"], p["arquivo"])
         sumario = ""
         if p["tipo"] == "pilar" and len(p["h2"]) >= 3:
             sumario = ('<nav class="sumario" aria-labelledby="sum-t"><p class="sobre" id="sum-t">Neste texto</p><ol>'
@@ -739,7 +857,7 @@ def main():
   <div class="wrap post-grade{' com-sumario' if sumario else ''}">
     {sumario}
     <div class="prosa">
-{p["html"]}
+{texto_html}
     </div>
   </div>
 </div>
@@ -756,16 +874,19 @@ def main():
              "author": autor,
              "publisher": {"@type": "BarberShop", "@id": ID_BARBEARIA, "name": "Visage Concept", "url": DOMINIO + "/",
                            "logo": {"@type": "ImageObject", "url": DOMINIO + "/apple-touch-icon.png", "width": 180, "height": 180}},
-             "image": {"@type": "ImageObject", "url": og[0], "width": og[1], "height": og[2]},
+             "image": [{"@type": "ImageObject", "url": og[0], "width": og[1], "height": og[2]}] + (
+                 [{"@type": "ImageObject", "url": f"{DOMINIO}/img/blog/{foto_capa}-capa-1080.webp", "width": 1080, "height": 1350}]
+                 if foto_capa else []),
              "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "url": url,
              "articleSection": p["cluster"], "keywords": ", ".join(palavras_chave), "wordCount": p["palavras"]},
             trilha_ld(trilha, url)]}
         extra = (f'<meta property="article:published_time" content="{p["pub"].isoformat()}">\n'
                  f'<meta property="article:modified_time" content="{p["atu"].isoformat()}">\n'
-                 f'<meta property="article:section" content="{esc(p["cluster"])}">\n')
+                 f'<meta property="article:section" content="{esc(p["cluster"])}">\n'
+                 + (fotos.preload_capa(foto_capa) if foto_capa else ""))
         grava(os.path.join(site, "blog", p["slug"], "index.html"),
               lay.pagina(titulo=p["titulo_seo"], descricao=p["descricao"], url=url, origem="blog-" + p["slug"], corpo=corpo, ld=ld,
-                         og_tipo="article", og_img=og, og_alt=p["imagem_capa_alt"], extra_head=extra))
+                         og_tipo="article", og_img=og, og_alt=og_alt, extra_head=extra))
         gerados.append(f"blog/{p['slug']}/index.html"); mapa_site.append((url, p["atu"]))
 
     # ── páginas de serviço ──
@@ -832,7 +953,7 @@ def main():
   <div class="wrap">
     <h2 id="g-recentes">Mais recentes</h2>
     <ul class="artigos">
-{chr(10).join(cartao_texto(p) for p in por_data[:POR_PAGINA_INICIO])}
+{chr(10).join(cartao_texto(p, True, fotos) for p in por_data[:POR_PAGINA_INICIO])}
     </ul>
   </div>
 </section>""")
@@ -844,7 +965,7 @@ def main():
   <div class="wrap">
     <div class="grupo-cab"><h2 id="g-{gs}-t">{esc(g)}</h2>{todos}</div>
     <ul class="artigos">
-{chr(10).join(cartao_texto(q, False) for q in ordem)}
+{chr(10).join(cartao_texto(q, False, fotos) for q in ordem)}
     </ul>
   </div>
 </section>""")
@@ -881,7 +1002,7 @@ def main():
   <div class="wrap">
     <h2 class="sr" id="g-lista">Textos sobre {esc(g)}</h2>
     <ul class="artigos">
-{chr(10).join(cartao_texto(q, False) for q in lista)}
+{chr(10).join(cartao_texto(q, False, fotos) for q in lista)}
     </ul>
   </div>
 </section>
