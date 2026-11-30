@@ -13,8 +13,10 @@ Python (só biblioteca padrão), e o resultado gerado também fica no repositór
 - `assets/visage.css`: folha comum do blog e das páginas de serviço (mesmos tokens, topo e rodapé do início).
 - `assets/fontes/`: Cormorant Garamond e Jost em woff2, só os pesos usados e o subconjunto latino (licença OFL, arquivos `OFL-*.txt`).
 - `img/` e `video/`: fotos (webp) e os vídeos da abertura. As fotos têm uma versão menor (`-560`, `-600`, `-640` ou `-900` no nome) para o `srcset`.
+  `img/blog/`: fotos do blog, feitas pelo `ferramentas/fotos_blog.py` (não editar à mão).
 - `blog/`: gerado pelo `ferramentas/gerar.py` (não editar à mão).
-- `ferramentas/`: `gerar.py` (blog e páginas de serviço), `indexnow.py` (aviso aos buscadores) e `modelos/`.
+- `ferramentas/`: `gerar.py` (blog e páginas de serviço), `fotos_blog.py` e `fotos-blog.json` (fotos do blog, veja
+  abaixo), `indexnow.py` (aviso aos buscadores) e `modelos/`.
 - `404.html`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml` (os dois últimos refeitos pelo gerador).
 - `<chave>.txt`: a chave do IndexNow (pública por desenho, veja abaixo).
 - `CNAME` (domínio) e `.nojekyll` (o GitHub Pages serve os arquivos como estão).
@@ -26,14 +28,15 @@ O número do WhatsApp fica na constante `ZAP` do `assets/site.js` (e no `telepho
 
 - O pixel do ClickMetrics (site `st_F2o89erJ8liVoEZb`) está no `<head>` de todas as páginas, entre as marcas
   `<!-- comum:pixel:inicio -->` e `<!-- comum:pixel:fim -->` do `index.html`. Ele começa com a medição desligada.
-- O aviso de cookies (`assets/site.js`) oferece Aceitar, Recusar e Personalizar (medição de visitas e marketing). A escolha
-  fica no navegador (`localStorage`, chave `visage_consentimento`) por 12 meses. Na volta, o trecho do `<head>` aplica a
-  escolha antes de contar a visita. Ao recusar, os códigos do pixel (`_cm_aid`, `_cm_vc`, `_cm_touch`) são apagados.
+- O aviso de cookies (`assets/site.js`) tem **só o botão Aceitar** (decisão do Maraca em 30/11/2026; antes tinha Recusar e
+  Personalizar). O aceite (medição + marketing) fica no navegador (`localStorage`, chave `visage_consentimento`) por 12
+  meses. Na volta, o trecho do `<head>` aplica o aceite antes de contar a visita. Quem recusou no aviso antigo vê o aviso
+  de novo. Sem o aceite, nada é medido.
 - Antes do aceite só saem o `px.js` e o `/t/config` (configuração do site, sem dado da pessoa). Nada vai para o `/t/collect`.
 - Eventos: `page_view` (visita) e `whatsapp_click` em todo botão `data-zap`, com `origem` (o `data-orig` do botão),
   `tipo` e, nos botões da equipe, `profissional`. O clique sai na hora: o pixel manda a fila no `pagehide`, e o
   `site.js` dispara esse aviso logo depois do clique, porque o WhatsApp tira a pessoa da página.
-- "Preferências de cookies", no rodapé e na janela de privacidade, reabre o aviso.
+- Não há mais "Preferências de cookies" no rodapé nem na janela de privacidade (sem opções, não há o que reabrir).
 - **Google Ads** (conta Visage Concept 408-657-2786, tag `AW-18440054276`), no mesmo bloco `comum:pixel`. Começa com o
   Consent Mode todo negado e o `gtag.js` **só é baixado depois do aceite de marketing** (`window.visageGoogle`, chamado
   pelo trecho do `<head>` na volta e pelo `site.js` na escolha). Sem marketing, nada vai ao Google e os cookies `_gcl_*`
@@ -64,9 +67,10 @@ nunca vão para o HTML.
 
 O que o gerador faz:
 
-- `blog/<slug>/index.html` para cada texto: trilha, H1, autor, datas, tempo de leitura, capa tipográfica, sumário nos
-  textos-guia (pilares), o texto, a chamada para o WhatsApp (`data-orig="blog-<slug>"`), textos do mesmo grupo e o
-  link para o pilar. JSON-LD `BlogPosting` e `BreadcrumbList`.
+- `blog/<slug>/index.html` para cada texto: trilha, H1, autor, datas, tempo de leitura, capa (com foto quando o texto
+  tem foto ligada, veja "Fotos do blog"; senão, tipográfica), sumário nos textos-guia (pilares), o texto com as fotos
+  do meio, a chamada para o WhatsApp (`data-orig="blog-<slug>"`), textos do mesmo grupo e o link para o pilar. JSON-LD
+  `BlogPosting` e `BreadcrumbList`.
 - `<slug>/index.html` para cada página de serviço: H1, texto, preço, endereço com "Como chegar" e WhatsApp. JSON-LD
   `Service` ligado ao `@id` da barbearia (`https://visageconcept.com.br/#barbearia`) e `BreadcrumbList`.
 - `blog/index.html` (textos por grupo e por data), `blog/<grupo>/` quando o grupo tem 3 textos ou mais, `blog/feed.xml`
@@ -75,8 +79,36 @@ O que o gerador faz:
   os 6 textos mais recentes; sem texto publicado, volta a lista "Em breve" de `ferramentas/modelos/diario-em-breve.html`.
 - Texto com `publicado_em` no futuro fica de fora até a data (rodar o gerador de novo no dia).
 - Texto ou página que saiu da pasta tem a página apagada na próxima geração.
-- `capa.jpg` (1200×675) para redes sociais em cada texto e página, se o Pillow e o fontTools estiverem instalados; sem
-  eles, usa a capa que já existir ou `img/og.jpg`.
+- `capa.jpg` (1200×675) para redes sociais em cada texto e página. Texto com foto de capa: cópia do recorte
+  `img/blog/<foto>-social.jpg` (não precisa de Pillow). Sem foto: capa tipográfica, se o Pillow e o fontTools estiverem
+  instalados; sem eles, usa a capa que já existir ou `img/og.jpg`. Atenção: numa máquina com Pillow e fontTools, as
+  páginas de serviço também ganham a capa tipográfica (e o `og:image` delas passa de `img/og.jpg` para `capa.jpg`).
+  Para gerar sem isso, rode `python -I -S ferramentas/gerar.py --conteudo ...` (o `-S` deixa o Pillow de fora; a capa
+  com foto do blog é cópia de arquivo e continua funcionando).
+
+### Fotos do blog
+
+Fotos reais da Visage (ensaio WAVE DAY de set/2026 e as do Gabriel de 18/11/2026). Os originais ficam **fora** do
+repositório; só as versões otimizadas entram, em `img/blog/`.
+
+- `ferramentas/fotos-blog.json` guarda tudo: em `fotos`, cada foto (arquivo original relativo à pasta dos originais,
+  texto alternativo e o foco de cada recorte, de 0 = topo a 1 = base); em `posts`, por slug, a foto de `capa` e as fotos
+  do `texto` (`secao: N` põe a foto no fim da seção N, contando os H2 a partir de 1; `legenda` é opcional;
+  `"formato": "retrato"` usa o recorte 4:5, mais estreito, bom para retrato de pessoa).
+- `ferramentas/fotos_blog.py` gera, a partir dos originais, `<foto>-capa-<360|640|800|1080>.webp` (4:5),
+  `<foto>-texto-<640|1080|1360>.webp` (3:2) e `<foto>-social.jpg` (1200×675), só os recortes que cada foto usa:
+  ```
+  python ferramentas/fotos_blog.py --origem "C:\Users\Matbu\Downloads\visage-fotos-blog-2026-11-30\orig"
+  python ferramentas/fotos_blog.py --previa <pasta>   # folhas JPG com os recortes, para conferir o foco
+  python ferramentas/fotos_blog.py --limpar           # apaga de img/blog/ o que não é mais usado
+  ```
+  Arquivo que já existe não é refeito (use `--forcar` depois de mudar o foco). Depois, rodar o `gerar.py`.
+- O gerador põe a capa num arco (como as aberturas da fachada), com `fetchpriority="high"` e `preload` no `<head>`;
+  as fotos do texto entram como `<figure>` com `loading="lazy"`; os cartões do Diário (`blog/index.html`) e das páginas
+  de grupo ganham a miniatura da capa. O Diário da página inicial e os "Continue lendo" ficam sem foto.
+- Texto sem entrada no JSON (ou com arquivo faltando em `img/blog/`, o que vira AVISO) continua com a capa tipográfica.
+- Só fotos da equipe (Gabriel, Jarlan, Lucas e Roberto) mostram o rosto na capa; cliente aparece de costas, de perfil
+  ou coberto. Nada de antes e depois.
 
 Conferências (ERRO não grava nada; AVISO só avisa):
 

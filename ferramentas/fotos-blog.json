@@ -1,0 +1,281 @@
+{
+  "_sobre": "Fotos do blog. 'fotos': cada foto real da Visage (arquivo relativo à pasta dos originais, texto alternativo e foco do recorte, de 0 = topo a 1 = base). 'posts': por slug, a foto de capa e as fotos do texto ('secao' = a foto entra no fim da seção N, contando os subtítulos H2 a partir de 1; 'legenda' é opcional). Post sem entrada aqui continua com a capa tipográfica. Depois de mudar: python ferramentas/fotos_blog.py e python ferramentas/gerar.py.",
+  "origem_padrao": "C:/Users/Matbu/Downloads/visage-fotos-blog-2026-11-30/orig",
+  "fotos": {
+    "roberto-le-o-cabelo": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-30.jpg",
+      "alt": "Roberto Salles, de óculos e suéter preto, ajeita com o pente o cabelo de um cliente sentado de costas e avalia o formato antes do corte.",
+      "foco": {"capa": 0.42, "social": 0.36}
+    },
+    "gabriel-retrato-frontal": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-263.jpg",
+      "alt": "Retrato de Gabriel Macedo, de óculos e camisa preta, olhando para a câmera com um leve sorriso.",
+      "foco": {"capa": 0.45, "social": 0.34}
+    },
+    "tesoura-desenha-a-lateral": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-60.jpg",
+      "alt": "Close das mãos do profissional prendendo entre os dedos uma mecha da lateral do cabelo, com a tesoura pronta para o corte.",
+      "foco": {"capa": 0.5, "social": 0.45}
+    },
+    "roberto-corta-concentrado": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-64.jpg",
+      "alt": "Roberto Salles, concentrado, corta o cabelo de um cliente diante da parede de tijolos do salão.",
+      "foco": {"capa": 0.42, "texto": 0.35, "social": 0.35}
+    },
+    "fachada-ao-anoitecer": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-329.jpg",
+      "alt": "Fachada da Visage Concept ao anoitecer: o letreiro e as linhas de luz atrás do vidro, com folhagens desfocadas em primeiro plano.",
+      "foco": {"capa": 0.5, "social": 0.52}
+    },
+    "roberto-perfil-barba-e-cabelo": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-21.jpg",
+      "alt": "Roberto Salles de perfil, com a barba cheia aparada e o cabelo penteado para trás, trabalhando sob as linhas de luz do teto.",
+      "foco": {"capa": 0.42, "texto": 0.38, "social": 0.38}
+    },
+    "progressiva-luvas-e-toalha": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-81.jpg",
+      "alt": "Mão de luva apoia o secador sobre a toalha que cobre o cabelo do cliente, durante um tratamento químico.",
+      "foco": {"capa": 0.5, "social": 0.5}
+    },
+    "alisamento-mascara-e-luvas": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-77.jpg",
+      "alt": "Profissional de máscara e luvas usa o secador sobre o cabelo do cliente, coberto por uma toalha, junto à janela do salão.",
+      "foco": {"capa": 0.48, "social": 0.45}
+    },
+    "jarlan-cabelo-ondulado": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-17.jpg",
+      "alt": "Jarlan Teodomiro visto de costas, com o cabelo ondulado penteado para trás e uma tatuagem no pescoço, sob as luzes do salão.",
+      "foco": {"capa": 0.45, "social": 0.4, "texto": 0.4}
+    },
+    "cabelo-cacheado-longo": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-92.jpg",
+      "alt": "Cliente de costas, com o cabelo cacheado comprido solto sobre a capa do salão.",
+      "foco": {"capa": 0.5, "social": 0.45}
+    },
+    "hidratacao-vapor-e-toalha": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-213.jpg",
+      "alt": "No lavatório, o profissional passa o aparelho de vapor sobre o cabelo do cliente, com uma toalha branca apoiada na cuba.",
+      "foco": {"capa": 0.55, "social": 0.6, "texto": 0.55}
+    },
+    "tesoura-nas-pontas": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-61.jpg",
+      "alt": "Close da tesoura aparando as pontas de uma mecha presa entre os dedos do profissional.",
+      "foco": {"capa": 0.5, "social": 0.5}
+    },
+    "lucas-vapor-no-lavatorio": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-349.jpg",
+      "alt": "Lucas Lourenço, de camisa clara, trata o cabelo de um cliente no lavatório, envolto em vapor, sob as linhas de luz do teto.",
+      "foco": {"capa": 0.45, "social": 0.32}
+    },
+    "roberto-retrato-de-perto": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-120.jpg",
+      "alt": "Retrato de perto de Roberto Salles, de óculos de armação escura, barba cheia aparada e cabelo com volume no topo.",
+      "foco": {"capa": 0.5, "social": 0.42}
+    },
+    "lucas-camisa-social": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-200.jpg",
+      "alt": "Lucas Lourenço, de óculos e camisa social clara, sentado com as mãos juntas e o olhar para o lado.",
+      "foco": {"capa": 0.45, "social": 0.35}
+    },
+    "gabriel-tres-quartos": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-305.jpg",
+      "alt": "Gabriel Macedo em três quartos, de óculos e camisa preta, com o cabelo curto nas laterais e penteado para trás.",
+      "foco": {"capa": 0.45, "social": 0.36}
+    },
+    "lucas-conversa": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-170.jpg",
+      "alt": "Lucas Lourenço, de óculos e camisa social clara, fala sentado, com as mãos juntas à frente do corpo.",
+      "foco": {"capa": 0.45, "texto": 0.4, "social": 0.3}
+    },
+    "lavatorio-cachos-e-luzes": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-68.jpg",
+      "alt": "Cabelo cacheado de um cliente na cuba do lavatório, com uma toalha branca, sob as linhas de luz do teto do salão.",
+      "foco": {"capa": 0.5, "texto": 0.5, "social": 0.55}
+    },
+    "graos-de-cafe": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-230.jpg",
+      "alt": "Grãos de café torrados em close, sob luz quente.",
+      "foco": {"capa": 0.5, "social": 0.5}
+    },
+    "jarlan-de-perto": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME.jpg",
+      "alt": "Jarlan Teodomiro de perto, de perfil, com bigode e sobrancelhas naturais, durante o atendimento.",
+      "foco": {"capa": 0.45, "social": 0.46}
+    },
+    "gabriel-cuida-da-barba": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-50.jpg",
+      "alt": "Gabriel Macedo cuida da barba de um cliente sentado de costas, na bancada do salão.",
+      "foco": {"capa": 0.45, "social": 0.42, "texto": 0.45}
+    },
+    "jarlan-pente-e-tesoura": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-10.jpg",
+      "alt": "Jarlan Teodomiro segura o pente e a tesoura enquanto corta o cabelo de um cliente.",
+      "foco": {"capa": 0.45, "texto": 0.38, "social": 0.35}
+    },
+    "roberto-mostra-o-caimento": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-76.jpg",
+      "alt": "Roberto Salles mostra com a mão o caimento do cabelo de um cliente sentado.",
+      "foco": {"texto": 0.42}
+    },
+    "tesoura-e-pente-na-mecha": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-3.jpg",
+      "alt": "Mãos do profissional com a tesoura e o pente separando uma mecha de cabelo molhado, sob as luzes do salão.",
+      "foco": {"texto": 0.45}
+    },
+    "cafe-e-agua-na-mesa": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-235.jpg",
+      "alt": "Mesa de apoio com uma garrafa de água, uma taça e uma xícara de café com biscoito, ao lado da cadeira do salão.",
+      "foco": {"texto": 0.68}
+    },
+    "gabriel-apara-a-barba": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-47.jpg",
+      "alt": "Gabriel Macedo apara com a máquina a barba de um cliente sentado na cadeira.",
+      "foco": {"texto": 0.4}
+    },
+    "tratamento-luvas-e-secador": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-80.jpg",
+      "alt": "Mão de luva segura o secador sobre a toalha que cobre o cabelo do cliente.",
+      "foco": {"texto": 0.4}
+    },
+    "roberto-secagem": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-93.jpg",
+      "alt": "Roberto Salles seca o cabelo de um cliente, com uma mão no topo da cabeça e o secador na outra.",
+      "foco": {"texto": 0.38}
+    },
+    "profissional-de-mascara": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-82.jpg",
+      "alt": "Profissional de máscara, óculos e camisa preta durante um tratamento químico no cabelo de um cliente.",
+      "foco": {"texto": 0.42}
+    },
+    "lucas-ajusta-o-cabelo": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-236.jpg",
+      "alt": "Lucas Lourenço ajusta com as mãos o cabelo de um cliente sentado na cadeira de couro.",
+      "foco": {"texto": 0.48, "capa": 0.45, "social": 0.5}
+    },
+    "mecha-lisa-e-pente": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-2.jpg",
+      "alt": "Close da tesoura e do pente numa mecha lisa de cabelo molhado.",
+      "foco": {"texto": 0.45}
+    },
+    "cliente-cabelo-ondulado-longo": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-94.jpg",
+      "alt": "Cliente de perfil, com o cabelo ondulado comprido, sentado na cadeira do salão.",
+      "foco": {"texto": 0.4}
+    },
+    "lucas-e-cliente-cabelo-longo": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-97.jpg",
+      "alt": "Lucas Lourenço conversa com um cliente de cabelo comprido, preso no alto da cabeça.",
+      "foco": {"texto": 0.52}
+    },
+    "vapor-nos-fios": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-218.jpg",
+      "alt": "Vapor envolve o cabelo de um cliente no lavatório, com uma toalha branca apoiada na cuba.",
+      "foco": {"texto": 0.5, "capa": 0.5, "social": 0.5}
+    },
+    "roberto-lava-o-cabelo": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-27.jpg",
+      "alt": "Roberto Salles lava o cabelo de um cliente reclinado no lavatório.",
+      "foco": {"texto": 0.45}
+    },
+    "gabriel-sorri": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-321.jpg",
+      "alt": "Gabriel Macedo sorri, sentado, com o relógio no pulso.",
+      "foco": {"texto": 0.4}
+    },
+    "lucas-retrato-sentado": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-184.jpg",
+      "alt": "Lucas Lourenço, de óculos e camisa social clara, sentado de frente com as mãos juntas.",
+      "foco": {"capa": 0.45}
+    },
+    "lucas-conversa-com-cliente": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-50.jpg",
+      "alt": "Lucas Lourenço ri com um cliente durante o atendimento, com uma toalha nas mãos.",
+      "foco": {"texto": 0.4}
+    },
+    "jarlan-corta-a-nuca": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-8.jpg",
+      "alt": "Jarlan Teodomiro, de camisa clara, acerta com pente e tesoura o cabelo da nuca de um cliente sentado de costas.",
+      "foco": {"capa": 0.45, "social": 0.36}
+    },
+    "jarlan-corte-com-pente": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-7.jpg",
+      "alt": "Jarlan Teodomiro corta com pente e tesoura o cabelo de um cliente sentado de costas, no salão.",
+      "foco": {"texto": 0.4}
+    },
+    "gabriel-postura-confiante": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-311.jpg",
+      "alt": "Gabriel Macedo, de óculos e camisa preta, sentado com a mão sobre o pulso e o relógio à mostra, olhando para a câmera.",
+      "foco": {"capa": 0.45, "social": 0.25}
+    },
+    "gabriel-apara-com-a-maquina": {
+      "arquivo": "WAVE DAY - FOTOS EDITADAS (set-2026)/FRAME COMPANY-49.jpg",
+      "alt": "Gabriel Macedo apara com a máquina a barba de um cliente sentado de costas.",
+      "foco": {"texto": 0.38}
+    },
+    "lucas-finaliza-com-secador": {
+      "arquivo": "GABRIEL - 18-11-2026/FRAME-46.jpg",
+      "alt": "Lucas Lourenço ri com um cliente enquanto finaliza o cabelo dele com o secador.",
+      "foco": {"texto": 0.4}
+    }
+  },
+  "posts": {
+    "visagismo-masculino": {"capa": "roberto-le-o-cabelo", "texto": [
+      {"foto": "lucas-retrato-sentado", "secao": 2, "legenda": "A leitura começa pelo rosto: proporções, traços e expressão.", "formato": "retrato"},
+      {"foto": "lucas-e-cliente-cabelo-longo", "secao": 6, "legenda": "Na consulta, a conversa vem antes da tesoura."}]},
+    "formato-de-rosto-masculino": {"capa": "gabriel-retrato-frontal", "texto": [
+      {"foto": "roberto-mostra-o-caimento", "secao": 3, "legenda": "O caimento do fio entra na conta junto com o formato do rosto."}]},
+    "corte-para-rosto-redondo-masculino": {"capa": "tesoura-desenha-a-lateral", "texto": [
+      {"foto": "tesoura-e-pente-na-mecha", "secao": 2, "legenda": "Tesoura e pente na mecha: é aqui que o desenho do corte se decide."}]},
+    "corte-para-rosto-quadrado-masculino": {"capa": "roberto-corta-concentrado", "texto": [
+      {"foto": "gabriel-apara-a-barba", "secao": 3, "legenda": "Na barba, o contorno pode suavizar ou marcar a mandíbula."}]},
+    "o-que-e-barbearia-visagista": {"capa": "fachada-ao-anoitecer", "texto": [
+      {"foto": "jarlan-pente-e-tesoura", "secao": 2, "legenda": "Jarlan Teodomiro em atendimento na Visage, em Lagoa Nova."},
+      {"foto": "cafe-e-agua-na-mesa", "secao": 3, "legenda": "Café e água à mesa, ao lado da cadeira."}]},
+    "visagismo-barba-e-cabelo": {"capa": "gabriel-cuida-da-barba", "texto": [
+      {"foto": "jarlan-corte-com-pente", "secao": 4, "legenda": "Jarlan Teodomiro acerta o acabamento do corte com pente e tesoura."}]},
+    "alinhamento-de-fios-masculino": {"capa": "lucas-ajusta-o-cabelo", "texto": [
+      {"foto": "tratamento-luvas-e-secador", "secao": 2, "legenda": "Tratamento químico se faz de luvas, com o fio protegido pela toalha."},
+      {"foto": "roberto-secagem", "secao": 6, "legenda": "Na secagem aparece o caimento final do fio."}]},
+    "progressiva-masculina": {"capa": "progressiva-luvas-e-toalha", "texto": [
+      {"foto": "profissional-de-mascara", "secao": 2, "legenda": "Máscara e luvas durante um tratamento químico no salão."}]},
+    "quanto-tempo-dura-a-progressiva-masculina": {"capa": "jarlan-corta-a-nuca", "texto": [
+      {"foto": "vapor-nos-fios", "secao": 3, "legenda": "Hidratação em dia: vapor sobre os fios no lavatório."}]},
+    "alisamento-masculino": {"capa": "alisamento-mascara-e-luvas", "texto": [
+      {"foto": "mecha-lisa-e-pente", "secao": 1, "legenda": "Mecha lisa entre o pente e a tesoura."}]},
+    "cabelo-ondulado-masculino": {"capa": "jarlan-cabelo-ondulado", "texto": [
+      {"foto": "cliente-cabelo-ondulado-longo", "secao": 2, "legenda": "Ondas naturais em cabelo comprido."},
+      {"foto": "lucas-e-cliente-cabelo-longo", "secao": 7, "legenda": "Lucas Lourenço conversa com um cliente de cabelo comprido."}]},
+    "cabelo-cacheado-masculino": {"capa": "cabelo-cacheado-longo", "texto": [
+      {"foto": "lavatorio-cachos-e-luzes", "secao": 4, "legenda": "Cachos no lavatório, sob as linhas de luz do teto."}]},
+    "hidratacao-cabelo-masculino": {"capa": "hidratacao-vapor-e-toalha", "texto": [
+      {"foto": "vapor-nos-fios", "secao": 3, "legenda": "Vapor sobre os fios durante um tratamento no lavatório."}]},
+    "cabelo-seco-masculino": {"capa": "tesoura-nas-pontas", "texto": [
+      {"foto": "roberto-lava-o-cabelo", "secao": 3, "legenda": "Lavagem no lavatório da Visage."}]},
+    "cronograma-capilar-masculino": {"capa": "lucas-vapor-no-lavatorio", "texto": [
+      {"foto": "tratamento-luvas-e-secador", "secao": 1, "legenda": "Tratamento no salão: luvas, toalha e secador."}]},
+    "imagem-pessoal-masculina": {"capa": "roberto-retrato-de-perto", "texto": [
+      {"foto": "gabriel-sorri", "secao": 2, "legenda": "Gabriel Macedo, da equipe da Visage."},
+      {"foto": "jarlan-cabelo-ondulado", "secao": 4, "legenda": "Cabelo penteado com intenção também comunica."}]},
+    "imagem-profissional-masculina": {"capa": "lucas-camisa-social", "texto": [
+      {"foto": "jarlan-de-perto", "secao": 1, "legenda": "Jarlan Teodomiro, da equipe da Visage.", "formato": "retrato"}]},
+    "corte-masculino-executivo": {"capa": "gabriel-tres-quartos", "texto": [
+      {"foto": "lucas-finaliza-com-secador", "secao": 2, "legenda": "Lucas Lourenço finaliza um corte com o secador."}]},
+    "como-causar-boa-impressao-na-entrevista-de-emprego": {"capa": "gabriel-postura-confiante", "texto": [
+      {"foto": "lucas-retrato-sentado", "secao": 1, "legenda": "Postura e expressão contam desde o primeiro minuto.", "formato": "retrato"}]},
+    "comunicacao-nao-verbal-no-trabalho": {"capa": "lucas-conversa", "texto": [
+      {"foto": "lucas-conversa-com-cliente", "secao": 4, "legenda": "Lucas Lourenço conversa e ri com um cliente."}]},
+    "autocuidado-masculino": {"capa": "lavatorio-cachos-e-luzes", "texto": [
+      {"foto": "gabriel-sorri", "secao": 1, "legenda": "Gabriel Macedo, no salão da Visage."},
+      {"foto": "roberto-lava-o-cabelo", "secao": 4, "legenda": "Lavagem: um dos cuidados que vale marcar no salão."}]},
+    "pausa-para-autocuidado": {"capa": "graos-de-cafe", "texto": [
+      {"foto": "cafe-e-agua-na-mesa", "secao": 4, "legenda": "Café e água à mesa, ao lado da cadeira."}]},
+    "skincare-masculino": {"capa": "vapor-nos-fios", "texto": [
+      {"foto": "hidratacao-vapor-e-toalha", "secao": 6, "legenda": "Vapor e toalha no lavatório do salão."}]},
+    "sobrancelha-masculina": {"capa": "jarlan-de-perto", "texto": [
+      {"foto": "gabriel-retrato-frontal", "secao": 3, "formato": "retrato"}]},
+    "como-cuidar-da-barba": {"capa": "roberto-perfil-barba-e-cabelo", "texto": [
+      {"foto": "gabriel-apara-com-a-maquina", "secao": 4, "legenda": "O acerto do contorno com a máquina, na cadeira do salão."}]},
+    "quanto-custa-um-corte-masculino": {"capa": "jarlan-pente-e-tesoura", "texto": [
+      {"foto": "tesoura-e-pente-na-mecha", "secao": 1, "legenda": "Tesoura e pente na mecha: o trabalho por trás do corte."}]}
+  }
+}
