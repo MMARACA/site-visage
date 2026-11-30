@@ -22,7 +22,7 @@ Python (só biblioteca padrão), e o resultado gerado também fica no repositór
 
 O número do WhatsApp fica na constante `ZAP` do `assets/site.js` (e no `telephone` do JSON-LD do `index.html`).
 
-## Medição (ClickMetrics) e aviso de cookies
+## Medição (ClickMetrics e Google Ads) e aviso de cookies
 
 - O pixel do ClickMetrics (site `st_F2o89erJ8liVoEZb`) está no `<head>` de todas as páginas, entre as marcas
   `<!-- comum:pixel:inicio -->` e `<!-- comum:pixel:fim -->` do `index.html`. Ele começa com a medição desligada.
@@ -34,6 +34,16 @@ O número do WhatsApp fica na constante `ZAP` do `assets/site.js` (e no `telepho
   `tipo` e, nos botões da equipe, `profissional`. O clique sai na hora: o pixel manda a fila no `pagehide`, e o
   `site.js` dispara esse aviso logo depois do clique, porque o WhatsApp tira a pessoa da página.
 - "Preferências de cookies", no rodapé e na janela de privacidade, reabre o aviso.
+- **Google Ads** (conta Visage Concept 408-657-2786, tag `AW-18440054276`), no mesmo bloco `comum:pixel`. Começa com o
+  Consent Mode todo negado e o `gtag.js` **só é baixado depois do aceite de marketing** (`window.visageGoogle`, chamado
+  pelo trecho do `<head>` na volta e pelo `site.js` na escolha). Sem marketing, nada vai ao Google e os cookies `_gcl_*`
+  são apagados.
+- Conversões do Google Ads (só com marketing aceito), disparadas no `assets/site.js` (constante `CONV`):
+  - `[FGT] Site - Clique no WhatsApp` (principal, categoria Contato, id 7923547877), rótulo `5VE8COX9nsIdEITM89hE`,
+    em todo botão `data-zap`;
+  - `[FGT] Site - Como chegar (Maps)` (secundária, categoria Obter direções, id 7923615720), rótulo
+    `RCjgCOiPo8IdEITM89hE`, nos links `data-rota` ("Como chegar" e "Abrir no Google Maps"). O ClickMetrics recebe o
+    mesmo clique como `como_chegar`.
 
 ## Blog e páginas de serviço
 

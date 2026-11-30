@@ -799,7 +799,7 @@ def main():
       <div class="cartao">
         <p class="sobre">Endereço</p>
         <address>{ENDERECO_HTML}</address>
-        <a class="bt-link" href="{MAPA}" target="_blank" rel="noopener">Como chegar</a>
+        <a class="bt-link" href="{MAPA}" target="_blank" rel="noopener" data-rota="{orig}">Como chegar</a>
         <a class="bt bt-escuro" href="/#visite" data-zap="geral" data-orig="{orig}-lado">Marcar o meu horário</a>
       </div>
     </aside>

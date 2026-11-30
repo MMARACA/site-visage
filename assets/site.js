@@ -1,7 +1,9 @@
 /* Visage Concept: código comum a todas as páginas (início, blog, páginas de serviço e 404).
-   1. WhatsApp: monta o link dos botões [data-zap] e conta o clique (dataLayer e ClickMetrics).
+   1. WhatsApp: monta o link dos botões [data-zap] e conta o clique (dataLayer, ClickMetrics e Google Ads);
+      "Como chegar" ([data-rota]) também conta no ClickMetrics e no Google Ads.
    2. Aviso de cookies (LGPD): Aceitar, Recusar e Personalizar; a escolha fica no navegador
-      e é repassada ao pixel do ClickMetrics, que só mede depois do aceite.
+      e é repassada ao pixel do ClickMetrics, que só mede depois do aceite, e ao Google Ads,
+      que só é carregado depois do aceite de marketing.
    3. Menu do celular, janela de privacidade e barra fixa "Entrar em contato" nas páginas internas.
    O número do WhatsApp fica na constante ZAP, logo abaixo. */
 (() => {
@@ -10,6 +12,13 @@
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* chama o pixel do ClickMetrics (o trecho do <head> cria a fila antes de o px.js chegar) */
   const cm = (...a) => { try { if (typeof window.cm === "function") return window.cm(...a); } catch (e) {} };
+  /* Google Ads: conversões da conta Visage Concept (408-657-2786); o trecho do <head> cria o gtag e o visageGoogle */
+  const GADS = "AW-18440054276";
+  const CONV = { whatsapp: GADS + "/5VE8COX9nsIdEITM89hE", rota: GADS + "/RCjgCOiPo8IdEITM89hE" };
+  const conversao = (qual) => {
+    if (!(escolha && escolha.marketing)) return;
+    try { if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: CONV[qual], transport_type: "beacon" }); } catch (e) {}
+  };
 
   /* ───────── 2 · consentimento ───────── */
   const CHAVE = "visage_consentimento", VALIDADE = 365 * 864e5; /* a escolha vale por 12 meses */
@@ -31,6 +40,15 @@
     if (escolha.analytics && !visitaContada) { visitaContada = true; cm("page"); }
     /* sem a medição, os códigos que o pixel guardou no navegador são apagados */
     if (!escolha.analytics) { try { ["_cm_aid", "_cm_vc", "_cm_touch"].forEach((k) => localStorage.removeItem(k)); } catch (e) {} }
+    /* Google Ads só com marketing; sem ele, os cookies do Google Ads (_gcl_*) também são apagados */
+    try { if (typeof window.visageGoogle === "function") window.visageGoogle(escolha.marketing); } catch (e) {}
+    if (!escolha.marketing) {
+      d.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_gcl_")).forEach((n) => {
+        ["", "; domain=" + location.hostname, "; domain=." + location.hostname.replace(/^www\./, "")].forEach((dom) => {
+          d.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + dom;
+        });
+      });
+    }
   };
 
   /* ───────── 1 · WhatsApp ───────── */
@@ -50,11 +68,17 @@
       const props = { origem: o, tipo: a.dataset.zap || "geral" };
       if (a.dataset.nome) props.profissional = a.dataset.nome;
       cm("track", "whatsapp_click", props);
+      conversao("whatsapp");
       /* O pixel junta os eventos e manda 300 ms depois, ou quando a página é escondida ("pagehide").
          O WhatsApp tira a pessoa da página na hora; o aviso de pagehide faz o pixel mandar já. */
       if (escolha && escolha.analytics) { try { window.dispatchEvent(new Event("pagehide")); } catch (e) {} }
     });
   });
+  /* "Como chegar" e "Abrir no Google Maps" (links [data-rota]): conversão secundária no Google Ads e evento no ClickMetrics */
+  $$("[data-rota]").forEach((a) => a.addEventListener("click", () => {
+    cm("track", "como_chegar", { origem: a.dataset.rota });
+    conversao("rota");
+  }));
 
   /* ───────── 2 · aviso de cookies ───────── */
   const CSS = `
