@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Barbearia e visagismo em Natal · Visage Concept, Lagoa Nova</title>
-<meta name="description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
+<title>Barbearia em Natal RN com visagismo · Visage Concept</title>
+<meta name="description" content="Barbearia em Natal/RN, no Portugal Center, Lagoa Nova: corte masculino, barba, alinhamento de fios e visagismo pensados para o seu rosto. Marque pelo WhatsApp.">
 <link rel="canonical" href="https://visageconcept.com.br/">
 <meta name="theme-color" content="#13100D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Visage Concept">
-<meta property="og:title" content="Visage Concept · Barbearia e visagismo em Natal">
-<meta property="og:description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
+<meta property="og:title" content="Barbearia em Natal RN com visagismo · Visage Concept">
+<meta property="og:description" content="Barbearia em Natal/RN, no Portugal Center, Lagoa Nova: corte masculino, barba, alinhamento de fios e visagismo pensados para o seu rosto. Marque pelo WhatsApp.">
 <meta property="og:url" content="https://visageconcept.com.br/">
 <meta property="og:image" content="https://visageconcept.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="O salão da Visage Concept em atendimento, sob as linhas de luz do teto.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Visage Concept · Barbearia e visagismo em Natal">
-<meta name="twitter:description" content="Barbearia e visagismo em Natal, no Portugal Center, Lagoa Nova. Corte, barba e consultoria de imagem pensados para o seu rosto. Marque pelo WhatsApp.">
+<meta name="twitter:title" content="Barbearia em Natal RN com visagismo · Visage Concept">
+<meta name="twitter:description" content="Barbearia em Natal/RN, no Portugal Center, Lagoa Nova: corte masculino, barba, alinhamento de fios e visagismo pensados para o seu rosto. Marque pelo WhatsApp.">
 <meta name="twitter:image" content="https://visageconcept.com.br/img/og.jpg">
 <link rel="preload" href="assets/fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
@@ -188,7 +188,8 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 @keyframes brilho{0%,100%{opacity:.3}50%{opacity:.48}}
 .hero-txt{position:relative;z-index:2;width:100%;padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
 .hero .sobre{color:#EBC9A6;text-shadow:0 1px 14px rgba(19,16,13,.85),0 0 2px rgba(19,16,13,.45)}
-.hero h1{font-size:clamp(50px,13.4vw,132px);line-height:.93;letter-spacing:-.02em;margin-top:20px;font-weight:500}
+.hero h1{font-size:clamp(50px,13.4vw,132px);line-height:.93;letter-spacing:-.02em;font-weight:500}
+.hero h1 .sobre{display:block;margin-bottom:20px}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .l > span{display:inline-block}
 .hero h1 em{font-style:italic;color:var(--cobre-luz)}
@@ -446,6 +447,24 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 .artigo:hover h3 a{color:var(--cobre)}
 .diario-pe{margin-top:34px}
 
+/* 12b · barbearia em Natal (palavras de busca, serviços e perguntas) */
+.local{border-top:1px solid var(--fio-forte)}
+.local-grade{display:grid;gap:48px}
+.serv-locais{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--fio-forte)}
+.serv-locais li{border-bottom:1px solid var(--fio-forte)}
+.serv-locais a{display:grid;gap:6px;padding:20px 0;text-decoration:none;color:inherit}
+.serv-locais b{font:500 clamp(23px,5.6vw,30px)/1.15 var(--serif);transition:color .3s}
+.serv-locais a span{color:var(--tinta-2);font-size:16px}
+.serv-locais a:hover b{color:var(--cobre)}
+.faq h3{font-size:clamp(28px,6.6vw,40px);line-height:1.1;margin-bottom:14px}
+.faq details{border-bottom:1px solid var(--fio-forte)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:18px 0;font-size:17px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cobre);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 20px;color:var(--tinta-2);max-width:62ch}
+.faq details a{color:var(--cobre)}
+
 /* 13 · visite */
 .visite{position:relative;overflow:hidden}
 .visite .arco-fio{position:absolute;right:-18vw;top:6%;width:min(80vw,720px);aspect-ratio:3/4;border:1px solid var(--fio-claro);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
@@ -482,6 +501,10 @@ h2 em,h3 em{font-style:italic;color:var(--cobre)}
 .rodape-links{display:flex;flex-wrap:wrap;gap:12px 26px}
 .rodape-links a,.rodape-links button{color:var(--claro);background:none;border:0;padding:0;cursor:pointer;font-size:14.5px;text-decoration:underline;text-underline-offset:4px}
 .rodape-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.rodape-serv{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px}
+.rodape-serv b{font-weight:500;color:var(--claro)}
+.rodape-serv a{color:var(--claro-2);text-decoration:underline;text-underline-offset:4px}
+.rodape-serv a:hover{color:var(--claro)}
 /* assinatura de quem fez o site: discreta, a logo branca da FORGET como veio */
 .forget{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--claro-2);text-decoration:none;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.82;transition:opacity .3s}
 .forget:hover,.forget:focus-visible{opacity:1}
@@ -519,7 +542,9 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
   .cine-frase{max-width:22ch}
   .carta-pe,.casa-pe,.rosto-txt{justify-items:start}
   .rodape-grade{grid-template-columns:auto 1fr auto;align-items:center;gap:28px 48px}
-  .rodape .rodape-pe{grid-column:1/-1}
+  .rodape .rodape-pe,.rodape .rodape-serv{grid-column:1/-1}
+  .local-grade{grid-template-columns:1fr 1fr;column-gap:72px;align-items:start}
+  .local-grade .cab{grid-column:1/-1}
   .barra-cel{display:none}
 }
 @media (min-width:1024px){
@@ -653,7 +678,7 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
    "@type": "BarberShop",
    "@id": "https://visageconcept.com.br/#barbearia",
    "name": "Visage Concept",
-   "description": "Barbearia e visagismo masculino em Lagoa Nova, Natal/RN: corte, barba e consultoria de imagem pensados para o rosto de cada cliente.",
+   "description": "Barbearia e salão masculino em Lagoa Nova, Natal/RN: corte masculino, barba, alinhamento de fios, sobrancelha e consultoria de imagem com visagismo, pensados para o rosto de cada cliente.",
    "url": "https://visageconcept.com.br/",
    "logo": {
     "@type": "ImageObject",
@@ -677,6 +702,24 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
    "hasMap": "https://www.google.com/maps/search/?api=1&query=Visage%20Concept%2C%20Av.%20Sen.%20Salgado%20Filho%2C%202190%2C%20Natal",
    "sameAs": [
     "https://www.instagram.com/visageconceptt/"
+   ],
+   "areaServed": {
+    "@type": "City",
+    "name": "Natal"
+   },
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+     "opens": "10:00",
+     "closes": "19:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "10:00",
+     "closes": "17:00"
+    }
    ],
    "priceRange": "R$ 40 a R$ 200+",
    "currenciesAccepted": "BRL",
@@ -884,9 +927,8 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
       <div class="leds"><i></i><i></i><i></i></div>
     </div>
     <div class="hero-txt wrap" id="hero-txt">
-      <p class="sobre">Visagismo · Lagoa Nova, Natal</p>
-      <h1 id="h1"><span class="l"><span style="--i:0">A sua imagem</span></span><span class="l"><span style="--i:1">fala <em>antes</em> de você.</span></span></h1>
-      <p class="sub">Conheça o seu salão de beleza masculino.</p>
+      <h1 id="h1"><span class="sobre">Barbearia e visagismo em Natal</span><span class="l"><span style="--i:0">A sua imagem</span></span><span class="l"><span style="--i:1">fala <em>antes</em> de você.</span></span></h1>
+      <p class="sub">Conheça o seu salão de beleza masculino em Natal.</p>
       <div class="acoes">
         <a class="bt bt-claro" href="#visite" data-zap="consultoria" data-orig="abertura">Agendar minha consultoria de visagismo</a>
         <a class="bt-link" href="#experiencia">Conhecer a Visage</a>
@@ -905,7 +947,7 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
     <div class="exp-pin" id="exp-pin">
       <div class="exp-corpo">
         <div class="exp-midia" aria-hidden="true">
-          <img class="on" data-i="0" src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy">
+          <img class="on" data-i="0" src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy" style="object-position:50% 72%">
           <img data-i="1" src="img/x-leitura.webp" srcset="img/x-leitura-600.webp 600w, img/x-leitura.webp 900w" sizes="512px" width="900" height="1125" alt="" loading="lazy">
           <img data-i="2" src="img/x-desenho.webp" srcset="img/x-desenho-600.webp 600w, img/x-desenho.webp 900w" sizes="512px" width="900" height="1125" alt="" loading="lazy">
           <img data-i="3" src="img/x-ritual.webp" srcset="img/x-ritual-600.webp 600w, img/x-ritual.webp 900w" sizes="512px" width="900" height="1350" alt="" loading="lazy">
@@ -915,7 +957,7 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
         <div class="exp-lado">
           <ol class="trilho" id="trilho">
             <li class="passo ativo" data-i="0">
-              <figure class="passo-foto"><img src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="272px" width="900" height="1350" alt="Jarlan Teodomiro, de perfil, conversa com o cliente antes de começar." loading="lazy"></figure>
+              <figure class="passo-foto"><img style="object-position:50% 72%" src="img/x-intencao.webp" srcset="img/x-intencao-600.webp 600w, img/x-intencao.webp 900w" sizes="272px" width="900" height="1350" alt="Café e água servidos na mesa em primeiro plano; ao fundo, Lucas Lourenço atende um cliente diante do espelho." loading="lazy"></figure>
               <div><span class="passo-n">01</span><h3>Acolhida</h3><p>Você chega, toma um café e conversa sem pressa com quem vai te atender: o seu momento, a sua rotina e onde você quer chegar.</p></div>
             </li>
             <li class="passo" data-i="1">
@@ -927,7 +969,7 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
               <div><span class="passo-n">03</span><h3>Cuidado</h3><p>Corte e barba feitos com técnica e atenção aos detalhes, sem pressa, no tempo que o seu visual pede.</p></div>
             </li>
             <li class="passo" data-i="3">
-              <figure class="passo-foto"><img src="img/x-ritual.webp" srcset="img/x-ritual-600.webp 600w, img/x-ritual.webp 900w" sizes="272px" width="900" height="1350" alt="Cliente descansa no lavatório, com uma toalha sobre os olhos, enquanto Lucas Lourenço aplica o vapor." loading="lazy"></figure>
+              <figure class="passo-foto"><img src="img/x-ritual.webp" srcset="img/x-ritual-600.webp 600w, img/x-ritual.webp 900w" sizes="272px" width="900" height="1350" alt="No lavatório, Lucas Lourenço aplica o vapor de ozônio no cabelo do cliente." loading="lazy"></figure>
               <div><span class="passo-n">04</span><h3>Pausa</h3><p>Lavagem com vapor de ozônio e massagem capilar. Um momento para fechar os olhos e descansar de verdade.</p></div>
             </li>
             <li class="passo" data-i="4">
@@ -1076,7 +1118,7 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
           <li class="quadro"><figure><div class="q-img"><img src="img/k-atendimento.webp" srcset="img/k-atendimento-560.webp 560w, img/k-atendimento.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Profissional de camisa branca sorri enquanto corta o cabelo comprido de um cliente." loading="lazy"></div><figcaption><span class="q-n">04</span><span class="q-t">O atendimento</span></figcaption></figure></li>
           <li class="quadro"><figure><div class="q-img"><img src="img/k-lavatorio.webp" srcset="img/k-lavatorio-560.webp 560w, img/k-lavatorio.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Cliente de olhos fechados no lavatório enquanto o profissional lava o cabelo." loading="lazy"></div><figcaption><span class="q-n">05</span><span class="q-t">O lavatório</span><span class="q-l">Pausa, presença e bem-estar.</span></figcaption></figure></li>
           <li class="quadro"><figure><div class="q-img"><img src="img/k-tecnica.webp" srcset="img/k-tecnica-560.webp 560w, img/k-tecnica.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Detalhe da tesoura cortando a mecha presa entre os dedos." loading="lazy"></div><figcaption><span class="q-n">06</span><span class="q-t">A técnica</span></figcaption></figure></li>
-          <li class="quadro"><figure><div class="q-img"><img src="img/k-acabamento.webp" srcset="img/k-acabamento-560.webp 560w, img/k-acabamento.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Profissional faz o acabamento da barba de um cliente reclinado na cadeira." loading="lazy"></div><figcaption><span class="q-n">07</span><span class="q-t">O acabamento</span></figcaption></figure></li>
+          <li class="quadro"><figure><div class="q-img"><img src="img/k-acabamento.webp" srcset="img/k-acabamento-560.webp 560w, img/k-acabamento.webp 800w" sizes="(min-width:1024px) 420px, 74vw" width="800" height="1000" alt="Jarlan Teodomiro faz o acabamento do corte com pente e tesoura." loading="lazy"></div><figcaption><span class="q-n">07</span><span class="q-t">O acabamento</span></figcaption></figure></li>
           <li class="quadro"><figure><div class="q-img"><img src="img/k-espelho.webp" srcset="img/k-espelho-560.webp 560w, img/k-espelho.webp 900w" sizes="(min-width:1024px) 420px, 74vw" width="900" height="1350" alt="Cliente se olha no espelho enquanto o profissional ajusta o penteado." loading="lazy"></div><figcaption><span class="q-n">08</span><span class="q-t">O espelho</span></figcaption></figure></li>
         </ol>
         <div class="perfura" aria-hidden="true"></div>
@@ -1232,6 +1274,33 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
     </div>
   </section>
 
+  <!-- 12b · Barbearia em Natal: termos de busca, serviços e perguntas frequentes -->
+  <section class="local sec" id="barbearia-em-natal" aria-labelledby="h-local">
+    <div class="wrap local-grade">
+      <div class="cab">
+        <p class="sobre">Barbearia em Natal</p>
+        <h2 id="h-local" data-rev>Barbearia em Natal, no bairro de <em>Lagoa Nova</em>.</h2>
+        <p class="lede" data-rev="2">A Visage Concept é uma barbearia e salão masculino em Natal/RN, no Portugal Center, na Av. Senador Salgado Filho. Corte masculino, barba, alinhamento de fios, sobrancelha e cuidados com a pele, sempre a partir do visagismo: a leitura do seu rosto, dos seus fios e da sua rotina.</p>
+      </div>
+      <ul class="serv-locais">
+        <li><a href="/visagismo-masculino-em-natal/"><b>Visagismo masculino em Natal</b><span>Corte, barba e sobrancelha escolhidos pelas proporções do seu rosto.</span></a></li>
+        <li><a href="/corte-masculino-em-natal/"><b>Corte masculino em Natal</b><span>Desenhado pelo seu rosto, pelo tipo de fio e pela sua rotina.</span></a></li>
+        <li><a href="/barbearia-em-lagoa-nova/"><b>Barbearia em Lagoa Nova</b><span>Corte e barba no Portugal Center, com hora marcada.</span></a></li>
+        <li><a href="/alinhamento-de-fios-masculino-em-natal/"><b>Alinhamento de fios e progressiva masculina</b><span>Fios mais disciplinados e fáceis de finalizar no dia a dia.</span></a></li>
+        <li><a href="/sobrancelha-masculina-em-natal/"><b>Sobrancelha masculina em Natal</b><span>Desenho discreto e natural, na navalha ou na cera.</span></a></li>
+        <li><a href="/salao-masculino-em-natal/"><b>Salão masculino em Natal</b><span>Cabelo, barba, pele, mãos e pés, sem pressa.</span></a></li>
+      </ul>
+      <div class="faq">
+        <h3>Perguntas frequentes</h3>
+        <details><summary>Onde fica a Visage Concept em Natal?</summary><p>No Portugal Center, loja 16, Av. Sen. Salgado Filho, 2190, no bairro Lagoa Nova, em Natal/RN. Atendemos de terça a sexta, das 10h às 19h, e aos sábados, das 10h às 17h.</p></details>
+        <details><summary>A Visage é barbearia ou salão masculino?</summary><p>As duas coisas. Fazemos o que você espera de uma boa barbearia, como corte e barba, e também os cuidados de um salão de beleza masculino: alinhamento de fios, hidratação, sobrancelha, limpeza facial, mãos e pés.</p></details>
+        <details><summary>O que é visagismo masculino?</summary><p>É escolher o corte, a barba e a sobrancelha a partir das proporções do seu rosto, do tipo de fio e da sua rotina, e não de uma foto da internet. <a href="/visagismo-masculino-em-natal/">Entenda o visagismo masculino</a>.</p></details>
+        <details><summary>Quanto custa um corte masculino na Visage?</summary><p>O corte começa em R$ 90, e a barba custa R$ 90. Os valores de todos os serviços estão na <a href="#servicos">carta da casa</a>.</p></details>
+        <details><summary>Como marcar um horário?</summary><p>Pelo WhatsApp (84) 99834-4799. A nossa equipe explica os serviços, confirma os valores e marca com o profissional que você escolher.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- 13 · Visite -->
   <section class="visite escuro sec" id="visite" aria-labelledby="h-vis">
     <span class="arco-fio" aria-hidden="true"></span>
@@ -1280,6 +1349,16 @@ button.bt-link{border:0;cursor:pointer;color:inherit;padding:0 0 5px}
       <a href="https://www.instagram.com/visageconceptt/" target="_blank" rel="noopener">@visageconceptt</a>
       <button type="button" id="bt-priv">Privacidade</button>
     </div>
+    <nav class="rodape-serv" aria-label="Serviços em Natal">
+      <b>Serviços em Natal</b>
+      <a href="/visagismo-masculino-em-natal/">Visagismo masculino</a>
+      <a href="/corte-masculino-em-natal/">Corte masculino</a>
+      <a href="/barbearia-em-lagoa-nova/">Barbearia em Lagoa Nova</a>
+      <a href="/alinhamento-de-fios-masculino-em-natal/">Alinhamento de fios</a>
+      <a href="/sobrancelha-masculina-em-natal/">Sobrancelha masculina</a>
+      <a href="/salao-masculino-em-natal/">Salão masculino</a>
+      <a href="/blog/">Blog</a>
+    </nav>
     <div class="rodape-pe">
       <p class="legal">© 2026 Visage Concept</p>
       <a class="forget" href="https://forgetcompany.com/?utm_source=visageconcept.com.br&amp;utm_medium=referral&amp;utm_campaign=assinatura-site" target="_blank" rel="noopener">Site por <img src="/img/forget-logo-branco.webp" width="100" height="21" alt="FORGET Company" loading="lazy" decoding="async"></a>
