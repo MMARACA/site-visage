@@ -147,7 +147,7 @@
     const intro = $("#intro");
     if (!intro || reduz || root.classList.contains("hero-pronto")) mostraAviso();
     else {
-      const mo = new MutationObserver(() => { if (root.classList.contains("hero-pronto")) { mo.disconnect(); setTimeout(() => mostraAviso(), 900); } });
+      const mo = new MutationObserver(() => { if (root.classList.contains("hero-pronto")) { mo.disconnect(); setTimeout(() => mostraAviso(), 700); } });
       mo.observe(root, { attributes: true, attributeFilter: ["class"] });
     }
   }
