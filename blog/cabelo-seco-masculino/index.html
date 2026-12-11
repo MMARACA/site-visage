@@ -33,19 +33,20 @@
   window.cm=window.cm||function(){(cm.q=cm.q||[]).push(arguments)};
   cm('init','st_F2o89erJ8liVoEZb');
   cm('consent',{analytics:false,marketing:false}); // atualize após o aceite do visitante
-  /* Google Ads: tudo negado de início; o gtag.js só é baixado depois do aceite de marketing */
+  /* Google Ads, modo avançado de consentimento (Maraca, 10/12/2026): tudo negado de início e o gtag.js carrega sempre.
+     Sem o aceite, o Google recebe só sinais sem cookie e estima as conversões; com o aceite, mede com cookie. */
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-  window.visageGoogle=function(ok){var m=ok?'granted':'denied';gtag('consent','update',{ad_storage:m,ad_user_data:m,ad_personalization:m});
-    if(ok&&!visageGoogle.on){visageGoogle.on=1;gtag('js',new Date());gtag('config','AW-18440054276');
-      var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18440054276';document.head.appendChild(s)}};
+  window.visageGoogle=function(ok){var m=ok?'granted':'denied';gtag('consent','update',{ad_storage:m,ad_user_data:m,ad_personalization:m})};
   /* escolha salva no aviso de cookies (assets/site.js): entra antes de a visita ser contada */
   (function(){try{var c=JSON.parse(localStorage.getItem('visage_consentimento'));if(c&&c.v===1&&Date.now()-Date.parse(c.em)<31536e6){cm('consent',{analytics:!!c.analytics,marketing:!!c.marketing});if(c.marketing)visageGoogle(true)}}catch(e){}})();
+  gtag('js',new Date());gtag('config','AW-18440054276');
   cm('forms',{auto:true}); // captura e-mail/telefone/nome ao enviar formulários
   cm('page');
 </script>
 <script async src="https://api.clickmetrics.com.br/t/px.js"></script>
-<script src="/assets/site.js?v=48798fb08f" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18440054276"></script>
+<script src="/assets/site.js?v=919de99ee9" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -267,8 +268,8 @@
     <h2 id="h-priv">Como cuidamos dos seus dados</h2>
     <p>Este site não pede cadastro. Quando você toca em um botão de contato, o WhatsApp abre com uma mensagem pronta para a recepção. Nada é enviado sem você confirmar.</p>
     <p>Com a sua permissão, medimos as visitas com o ClickMetrics: as páginas vistas, os botões tocados, de onde veio a visita (uma busca ou um anúncio, por exemplo) e um código aleatório guardado no seu navegador para reconhecer quando você volta. Essa medição não identifica você pelo nome. A visita também pode ser ligada ao anúncio que trouxe você até aqui.</p>
-    <p>O Google Ads também fica sabendo quando uma visita que veio de um anúncio do Google toca no WhatsApp ou em "Como chegar". Ele usa um cookie próprio e não recebe o seu nome nem o seu telefone.</p>
-    <p>Nada é medido antes de você tocar em "Aceitar" no aviso de cookies. Sem o aceite, o site funciona normalmente e nada é medido. Para apagar a medição depois, basta limpar os dados deste site no seu navegador.</p>
+    <p>O Google Ads também fica sabendo quando uma visita que veio de um anúncio do Google toca no WhatsApp ou em "Como chegar". Com o seu aceite, ele usa um cookie próprio. Sem o aceite, recebe só um aviso sem cookie, que serve para contar o resultado do anúncio. Em nenhum caso ele recebe o seu nome ou o seu telefone.</p>
+    <p>O ClickMetrics só mede depois que você toca em "Aceitar" no aviso de cookies. Sem o aceite, o site funciona normalmente. Para apagar a medição depois, basta limpar os dados deste site no seu navegador.</p>
     <p>Dúvidas sobre os seus dados podem ser enviadas pelo WhatsApp da recepção.</p>
     <div class="priv-acoes">
       <button class="bt bt-escuro" type="button" id="fecha-priv">Fechar</button>
